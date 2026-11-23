@@ -1,0 +1,213 @@
+// Skema database Course Center Management System
+// Sumber: ERD + Class Diagram + keputusan D-03..D-06, Q-05..Q-10.
+// Catatan: nama kolom mengikuti ERD (snake_case) melalui @map.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Peran {
+  ADMIN
+  PESERTA
+  INSTRUKTUR
+  PIMPINAN
+}
+
+enum StatusPendaftaran {
+  MENUNGGU
+  AKTIF
+}
+
+enum StatusPembayaran {
+  BELUM_LUNAS
+  LUNAS
+}
+
+enum StatusVerifikasi {
+  MENUNGGU
+  DITERIMA
+  DITOLAK
+}
+
+enum StatusPengajuan {
+  DIAJUKAN
+  DISETUJUI
+  DITOLAK
+}
+
+enum JenisMateri {
+  FILE
+  TAUTAN
+}
+
+enum StatusKelulusan {
+  LULUS
+  TIDAK_LULUS
+}
+
+model Akun {
+  id        String   @id @default(cuid())
+  nama      String
+  email     String   @unique
+  kataSandi String   @map("kata_sandi")
+  peran     Peran
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  peserta                Peserta?
+  instruktur             Instruktur?
+  pembayaranDiverifikasi Pembayaran[] @relation("VerifikatorPembayaran")
+  sertifikatDisetujui    Sertifikat[] @relation("PenyetujuSertifikat")
+
+  @@map("akun")
+}
+
+model Peserta {
+  id     String  @id @default(cuid())
+  idAkun String  @unique @map("id_akun")
+  noHp   String? @map("no_hp")
+  alamat String?
+
+  akun        Akun          @relation(fields: [idAkun], references: [id], onDelete: Cascade)
+  pendaftaran Pendaftaran[]
+
+  @@map("peserta")
+}
+
+model Instruktur {
+  id       String  @id @default(cuid())
+  idAkun   String  @unique @map("id_akun")
+  keahlian String?
+  noHp     String? @map("no_hp")
+
+  akun  Akun    @relation(fields: [idAkun], references: [id], onDelete: Cascade)
+  kelas Kelas[]
+
+  @@map("instruktur")
+}
+
+model Program {
+  id           String  @id @default(cuid())
+  namaProgram  String  @map("nama_program")
+  deskripsi    String?
+  biaya        Decimal @db.Decimal(12, 2)
+  nilaiMinimal Decimal @map("nilai_minimal") @db.Decimal(5, 2)
+
+  kelas Kelas[]
+
+  @@map("program_kursus")
+}
+
+model Kelas {
+  id              String @id @default(cuid())
+  idProgram       String @map("id_program")
+  idInstruktur    String @map("id_instruktur")
+  namaKelas       String @map("nama_kelas")
+  kuota           Int
+  jumlahPendaftar Int    @default(0) @map("jumlah_pendaftar")
+  hari            String
+  jamMulai        String @map("jam_mulai") @db.VarChar(5)
+  jamSelesai      String @map("jam_selesai") @db.VarChar(5)
+
+  program     Program       @relation(fields: [idProgram], references: [id])
+  instruktur  Instruktur    @relation(fields: [idInstruktur], references: [id])
+  pendaftaran Pendaftaran[]
+  pertemuan   Pertemuan[]
+
+  @@map("kelas")
+}
+
+model Pendaftaran {
+  id                String            @id @default(cuid())
+  idPeserta         String            @map("id_peserta")
+  idKelas           String            @map("id_kelas")
+  tanggalDaftar     DateTime          @default(now()) @map("tanggal_daftar")
+  totalTagihan      Decimal           @map("total_tagihan") @db.Decimal(12, 2)
+  statusPendaftaran StatusPendaftaran @default(MENUNGGU) @map("status_pendaftaran")
+  statusPembayaran  StatusPembayaran  @default(BELUM_LUNAS) @map("status_pembayaran")
+
+  peserta    Peserta      @relation(fields: [idPeserta], references: [id])
+  kelas      Kelas        @relation(fields: [idKelas], references: [id])
+  pembayaran Pembayaran[]
+  nilai      Nilai?
+  sertifikat Sertifikat?
+
+  @@unique([idPeserta, idKelas])
+  @@map("pendaftaran")
+}
+
+model Pembayaran {
+  id                String           @id @default(cuid())
+  idPendaftaran     String           @map("id_pendaftaran")
+  idAkunVerifikator String?          @map("id_akun_verifikator")
+  tanggalBayar      DateTime?        @map("tanggal_bayar")
+  jumlahBayar       Decimal          @map("jumlah_bayar") @db.Decimal(12, 2)
+  metodePembayaran  String           @map("metode_pembayaran")
+  buktiTransfer     String?          @map("bukti_transfer")
+  statusVerifikasi  StatusVerifikasi @default(MENUNGGU) @map("status_verifikasi")
+  alasanPenolakan   String?          @map("alasan_penolakan")
+  tanggalVerifikasi DateTime?        @map("tanggal_verifikasi")
+
+  pendaftaran Pendaftaran @relation(fields: [idPendaftaran], references: [id])
+  verifikator Akun?       @relation("VerifikatorPembayaran", fields: [idAkunVerifikator], references: [id])
+
+  @@map("pembayaran")
+}
+
+model Nilai {
+  id              String           @id @default(cuid())
+  idPendaftaran   String           @unique @map("id_pendaftaran")
+  nilaiAkhir      Decimal?         @map("nilai_akhir") @db.Decimal(5, 2)
+  statusKelulusan StatusKelulusan? @map("status_kelulusan")
+
+  pendaftaran Pendaftaran @relation(fields: [idPendaftaran], references: [id])
+
+  @@map("nilai")
+}
+
+model Sertifikat {
+  id               String          @id @default(cuid())
+  idPendaftaran    String          @unique @map("id_pendaftaran")
+  idAkunPenyetuju  String?         @map("id_akun_penyetuju")
+  nomorSertifikat  String?         @unique @map("nomor_sertifikat")
+  tanggalPengajuan DateTime        @default(now()) @map("tanggal_pengajuan")
+  tanggalTerbit    DateTime?       @map("tanggal_terbit")
+  statusPengajuan  StatusPengajuan @default(DIAJUKAN) @map("status_pengajuan")
+  alasanPenolakan  String?         @map("alasan_penolakan")
+
+  pendaftaran Pendaftaran @relation(fields: [idPendaftaran], references: [id])
+  penyetuju   Akun?       @relation("PenyetujuSertifikat", fields: [idAkunPenyetuju], references: [id])
+
+  @@map("sertifikat")
+}
+
+model Pertemuan {
+  id             String @id @default(cuid())
+  idKelas        String @map("id_kelas")
+  nomorPertemuan Int    @map("nomor_pertemuan")
+  judulPertemuan String @map("judul_pertemuan")
+
+  kelas  Kelas    @relation(fields: [idKelas], references: [id], onDelete: Cascade)
+  materi Materi[]
+
+  @@unique([idKelas, nomorPertemuan])
+  @@map("pertemuan")
+}
+
+model Materi {
+  id            String      @id @default(cuid())
+  idPertemuan   String      @map("id_pertemuan")
+  judulMateri   String      @map("judul_materi")
+  jenisMateri   JenisMateri @map("jenis_materi")
+  lokasiMateri  String      @map("lokasi_materi")
+  tanggalUnggah DateTime    @default(now()) @map("tanggal_unggah")
+
+  pertemuan Pertemuan @relation(fields: [idPertemuan], references: [id], onDelete: Cascade)
+
+  @@map("materi")
+}

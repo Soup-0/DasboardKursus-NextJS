@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f3f9fb;
+  --foreground: #011c40;
+}
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: #a7ebf2;
+  color: #011c40;
+}
