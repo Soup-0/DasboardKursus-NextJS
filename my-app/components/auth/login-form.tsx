@@ -44,7 +44,7 @@ export function LoginForm() {
           name="kataSandi"
           type="password"
           autoComplete="current-password"
-          placeholder="••••••••"
+          placeholder="Password"
           invalid={Boolean(state.fieldErrors?.kataSandi)}
           required
         />

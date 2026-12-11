@@ -31,7 +31,7 @@ export function ChangePasswordForm() {
           name="kataSandiLama"
           type="password"
           autoComplete="current-password"
-          placeholder="••••••••"
+          placeholder="Password lama"
           invalid={Boolean(state.fieldErrors?.kataSandiLama)}
           required
         />

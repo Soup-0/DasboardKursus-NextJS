@@ -116,6 +116,18 @@ Legenda prioritas:
 - **Kondisi:** belum ditentukan.
 - **Perlu jawaban (P2):** target deployment akhir (lokal/demo kampus, VPS/Docker + PostgreSQL lokal, atau Vercel + PostgreSQL terkelola + object storage).
 
+### Q-21 — Kriteria highlight selected state untuk tombol aksi inline (P2)
+
+- **Konteks (uji manual 2026-12-12):** perilaku edit materi pada panel kanan (`materi-manager.tsx`) diputuskan pemilik proyek **bukan bug**, namun cukup membingungkan karena tombol yang hanya memicu perubahan state di halaman yang sama (tidak berpindah halaman/URL, seperti tombol `Ubah`) belum menampilkan *highlight selected* yang jelas.
+- **Perlu didiskusikan ulang (P2):** kriteria baku *selected state* untuk seluruh tombol aksi inline di aplikasi (gaya tombol aktif, penanda baris/kartu yang sedang dipilih, dan indikasi mode pada panel form).
+
+### Q-22 — Pembuatan akun Admin & dukungan multi-Admin (P2)
+
+- **Konteks (uji manual 2026-12-12):** skema database `Akun` sudah mendukung banyak Admin (`peran = ADMIN`) serta pencatatan verifikator per akun, namun 37 Use Case & Figma asli belum mendefinisikan siapa yang membuat akun Admin maupun UI manajemen multi-Admin.
+- **Perlu pertimbangan (P2):**
+  1. Siapa yang berwenang membuat akun Admin (tetap via CLI/provisioning server, atau menambah alur UI baru yang diotorisasi Pimpinan / peran baru).
+  2. Apakah kebutuhan operasional cukup 1 akun Admin atau memerlukan halaman CRUD multi-Admin (mengubah cakupan Use Case/DFD/Figma jika disetujui).
+
 ## E. Keputusan yang Sudah Diambil
 
 | ID | Keputusan | Tanggal | Catatan |
@@ -145,6 +157,7 @@ Legenda prioritas:
 | D-23 | Detail Q-12: sertifikat A4 lanskap palet Luna, nomor `CERT/YYYY/XXXX`, penandatangan nama Pimpinan penyetuju (`Pimpinan Lembaga Kursus`) | 2026-12-11 | Disetujui pemilik proyek |
 | D-24 | Detail Q-13: laporan PDF+CSV, filter Bulan & Tahun (default bulan berjalan) + `Semua Periode` + rentang tanggal, kolom wajib per PM2–PM6 | 2026-12-11 | Disetujui pemilik proyek |
 | D-25 | Detail Q-14 & Q-19: metrik dashboard sesuai Figma (grafik PM0 di F9); `prisma/seed.mjs` tetap di-commit untuk lokal | 2026-12-11 | Disetujui pemilik proyek |
+| D-26 | Placeholder input kata sandi tidak memakai karakter titik (`••••••••`) agar titik masking hanya muncul saat pengguna mengetik; diganti teks biasa (`Password` / `Password lama`) | 2026-12-12 | Perbaikan hasil uji manual pemilik proyek (menyesuaikan mockup Figma `A1`/`AD9`) |
 
 ### D-12 — Cache Components dinonaktifkan
 
@@ -159,4 +172,4 @@ Legenda prioritas:
 |---|---|
 | P0 (wajib sebelum skema/arsitektur) | ✅ Selesai: Q-01, Q-02, Q-03, Q-04 |
 | P1 (wajib sebelum modul terkait) | ✅ Selesai semua: Q-05..Q-13, Q-15, Q-17, Q-18 (D-07..D-24) |
-| P2 (penyempurnaan) | ✅ Selesai: Q-14, Q-19 (D-25); Q-16 termitigasi via Figma MCP · Terbuka: Q-20 (target deployment) |
+| P2 (penyempurnaan) | ✅ Selesai: Q-14, Q-19 (D-25); Q-16 termitigasi via Figma MCP · Terbuka: Q-20 (target deployment), Q-21 (kriteria highlight selected state), Q-22 (pembuatan akun Admin & multi-Admin) |

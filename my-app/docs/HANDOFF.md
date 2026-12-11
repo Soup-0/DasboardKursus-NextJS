@@ -23,6 +23,8 @@ Traceability: **67/67 `Tested`** (37 Use Case, 9 DFD, 11 entitas ERD, 10 Non-Fun
 ## Keputusan Terbuka Tersisa
 
 - **Q-20 (Prioritas P2)**: Penentuan target deployment akhir & konfigurasi email produksi (`EMAIL_PROVIDER=resend|smtp` sesuai `.env.example`).
+- **Q-21 (Prioritas P2)**: Diskusi ulang kriteria *highlight selected state* untuk tombol aksi inline (tanpa perpindahan halaman, mis. tombol `Ubah` di pengelolaan materi).
+- **Q-22 (Prioritas P2)**: Pertimbangan wewenang pembuatan akun Admin & kebutuhan manajemen multi-Admin.
 
 ## Perintah Verifikasi Cepat (di `my-app/`)
 

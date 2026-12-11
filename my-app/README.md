@@ -101,6 +101,8 @@ APP_URL="http://localhost:3000"
 | `npx prisma migrate status` | Cek sinkronisasi migrasi Prisma formal |
 | `npm run db:push` | Terapkan skema Prisma (dev cepat) |
 | `npm run db:seed` | Seed 4 akun starter lokal |
+| `npm run db:demo` | Tambah data `[Demo]` 3 tahun (bisa `-- --years=1..5`) secara aditif |
+| `npm run db:demo:clean` | Hapus khusus data & file `[Demo]` tanpa menyentuh data nyata |
 
 ## Struktur Singkat
 
