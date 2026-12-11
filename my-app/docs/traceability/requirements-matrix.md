@@ -21,9 +21,9 @@ Modul = nama modul implementasi yang diusulkan. Test = ID test yang direncanakan
 | UC-08 | Pilih dan Daftar Kelas | Use Case `uc-n10` | DFD 2.3 | IMK Kelas detail `2:3444` | `registrations` | TC-REG-03..04 | Tested (F3 + visual, D-10, D-11) |
 | UC-09 | Lihat Kelas Tersedia | Use Case `uc-n11` | DFD 2.2 | IMK Kelas Tersedia `2:3269` | `classes` | TC-CLASS-02 | Tested (F3 + visual) |
 | UC-10 | Lihat Pendaftaran Saya | Use Case `uc-n12` | DFD 2.4 | IMK Pendaftaran Saya `2:3508` | `registrations` | TC-REG-05 | Tested (F3 + visual) |
-| UC-11 | Kirim Bukti Transfer | Use Case `uc-n13` | DFD 3.1 | `project-defined` (D-17) | `payments` | TC-PAY-01 | Analyzed (D-17) |
-| UC-12 | Unggah Ulang Bukti Transfer | Use Case `uc-n14` | DFD 3.1 | `project-defined` (D-17) | `payments` | TC-PAY-02 | Analyzed (D-17, D-18) |
-| UC-13 | Lihat Status Pembayaran | Use Case `uc-n15` | DFD 3.4 | `project-defined` (D-17) | `payments` | TC-PAY-03 | Analyzed (D-17) |
+| UC-11 | Kirim Bukti Transfer | Use Case `uc-n13` | DFD 3.1 | `project-defined` (D-17) | `payments` | TC-PAY-01 | Tested (F4, project-defined D-17) |
+| UC-12 | Unggah Ulang Bukti Transfer | Use Case `uc-n14` | DFD 3.1 | `project-defined` (D-17) | `payments` | TC-PAY-02 | Tested (F4, project-defined D-17, D-18) |
+| UC-13 | Lihat Status Pembayaran | Use Case `uc-n15` | DFD 3.4 | `project-defined` (D-17) | `payments` | TC-PAY-03 | Tested (F4, project-defined D-17) |
 | UC-14 | Cetak Kartu Peserta | Use Case `uc-n16` | DFD 4.1–4.2 | `project-defined` (D-17) | `cards` | TC-CARD-01 | Analyzed (D-14, D-22) |
 | UC-15 | Periksa Status Pendaftaran | Use Case `uc-n17` | DFD 4.1 | `project-defined` (D-17) | `cards` | TC-CARD-02 | Analyzed |
 | UC-16 | Minta dan Unduh Sertifikat | Use Case `uc-n18` | DFD 6.1, 6.3 | `project-defined` (D-17) | `certificates` | TC-CERT-01..02 | Analyzed (D-15, D-23) |
@@ -35,10 +35,10 @@ Modul = nama modul implementasi yang diusulkan. Test = ID test yang direncanakan
 | UC-22 | Kelola Data Kelas dan Jadwal | Use Case `uc-n24` | DFD 1.3 | AD3 `2:1165` | `classes` | TC-CLASS-03..04 | Tested (F2a + visual, D-09) |
 | UC-23 | Kelola Data Peserta | Use Case `uc-n25` | DFD 1.4 | AD4 `2:1279` | `participants` | TC-PART-01 | Tested (F3 + visual, D-07) |
 | UC-24 | Daftarkan Peserta Manual | Use Case `uc-n26` | DFD 2.3 | AD5 `2:1375` | `registrations` | TC-REG-06 | Tested (F3 + visual, D-10, D-11) |
-| UC-25 | Verifikasi Transfer | Use Case `uc-n27` | DFD 3.2 | AD6 `2:1485` | `payments` | TC-PAY-04 | Analyzed |
-| UC-26 | Perbarui Status Pembayaran | Use Case `uc-n29` | DFD 3.4 | AD6/AD7 | `payments` | TC-PAY-05 | Analyzed |
-| UC-27 | Tolak Transfer dengan Alasan | Use Case `uc-n28` | DFD 3.2 | AD6 `2:1485` | `payments` | TC-PAY-06 | Analyzed (D-18) |
-| UC-28 | Catat Pembayaran Tunai | Use Case `uc-n30` | DFD 3.3 | AD7 `2:1585` | `payments` | TC-PAY-07 | Analyzed |
+| UC-25 | Verifikasi Transfer | Use Case `uc-n27` | DFD 3.2 | AD6 `2:1485` | `payments` | TC-PAY-04 | Tested (F4 + visual) |
+| UC-26 | Perbarui Status Pembayaran | Use Case `uc-n29` | DFD 3.4 | AD6/AD7 | `payments` | TC-PAY-05 | Tested (F4 + visual) |
+| UC-27 | Tolak Transfer dengan Alasan | Use Case `uc-n28` | DFD 3.2 | AD6 `2:1485` | `payments` | TC-PAY-06 | Tested (F4 + visual, D-18) |
+| UC-28 | Catat Pembayaran Tunai | Use Case `uc-n30` | DFD 3.3 | AD7 `2:1585` | `payments` | TC-PAY-07 | Tested (F4 + visual) |
 | UC-29 | Buat Pengajuan Sertifikat | Use Case `uc-n31` | DFD 6.1 | AD8 `2:1674` | `certificates` | TC-CERT-03 | Analyzed |
 | UC-30 | Proses Persetujuan Sertifikat | Use Case `uc-n32` | DFD 6.2 | PM1 `2:2327` | `certificates` | TC-CERT-04 | Analyzed |
 | UC-31 | Tolak Sertifikat dengan Alasan | Use Case `uc-n33` | DFD 6.2 | PM1 `2:2327` | `certificates` | TC-CERT-05 | Analyzed |
@@ -55,7 +55,7 @@ Modul = nama modul implementasi yang diusulkan. Test = ID test yang direncanakan
 |---|---|---|---|---|---|
 | DFD-1.0 | Kelola Data Master | program, instruktur, kelas, peserta | daftar data master | D1–D4, D9 | Tested (F2 + F3) |
 | DFD-2.0 | Pendaftaran Peserta | registrasi, pilihan kelas, pendaftaran manual | konfirmasi, info kelas, tagihan, daftar pendaftaran | D1, D2, D4, D5, D9 | Tested (F1 + F3) |
-| DFD-3.0 | Pembayaran | bukti transfer, verifikasi, tunai | status & riwayat pembayaran | D5, D6 | Analyzed |
+| DFD-3.0 | Pembayaran | bukti transfer, verifikasi, tunai | status & riwayat pembayaran | D5, D6 | Tested (F4) |
 | DFD-4.0 | Pembuatan Kartu Peserta | permintaan kartu | kartu, status pendaftaran | D1, D2, D4, D5 | Analyzed |
 | DFD-5.0 | Pengolahan Nilai | daftar peserta, nilai akhir | hasil nilai, status kelulusan | D1, D2, D4, D5, D7, D8 | Analyzed |
 | DFD-6.0 | Penerbitan Sertifikat | permintaan, keputusan | sertifikat, status pengajuan | D1, D2, D5, D7, D8 | Analyzed |
@@ -73,7 +73,7 @@ Modul = nama modul implementasi yang diusulkan. Test = ID test yang direncanakan
 | ERD-04 | Kelas | `classes` | Tested (F2a, D-09, D-10) |
 | ERD-05 | Program Kursus | `programs` | Tested (F2a) |
 | ERD-06 | Instruktur | `instructors` | Tested (F2b, D-07) |
-| ERD-07 | Pembayaran | `payments` | Analyzed (D-18) |
+| ERD-07 | Pembayaran | `payments` | Tested (F4, D-18) |
 | ERD-08 | Nilai | `grades` | Analyzed (D-08) |
 | ERD-09 | Sertifikat | `certificates` | Analyzed (D-15) |
 | ERD-10 | Pertemuan | `materials` | Analyzed (D-13) |
@@ -86,11 +86,11 @@ Modul = nama modul implementasi yang diusulkan. Test = ID test yang direncanakan
 | NF-01 | Autentikasi & sesi aman | AGENTS §8, MASTER §7.4 | Tested (F1) |
 | NF-02 | Otorisasi server-side per peran | Use Case, AGENTS §8 | Tested (F1) |
 | NF-03 | Database sesuai ERD, reproducible | AGENTS §4.3 | Tested (F1) |
-| NF-04 | Upload file aman (bukti, materi, sertifikat) | DFD 3.1, 9.1, D-05 | Planned |
+| NF-04 | Upload file aman (bukti, materi, sertifikat) | DFD 3.1, 9.1, D-05 | In Progress (F4 bukti transfer & anti-IDOR teruji; materi menyusul F7) |
 | NF-05 | PDF kartu/sertifikat/laporan (+ CSV laporan) | DFD 4.2, 6.3, 7.x, D-14..D-16, D-22..D-24 | Planned |
-| NF-06 | Tampilan sesuai Figma 1440×1024 & 1280×832 | Figma, D-17, D-20 | In Progress (F1, F2, F3 diverifikasi visual; layar tanpa frame `project-defined`) |
-| NF-07 | Responsif | MASTER §7.5, D-17 | In Progress (drawer mobile F1 & layout F2–F3 `project-defined`) |
-| NF-08 | Validasi input & error handling | AGENTS §6 | In Progress (F1–F3 forms & transaksi) |
+| NF-06 | Tampilan sesuai Figma 1440×1024 & 1280×832 | Figma, D-17, D-20 | In Progress (F1–F4 diverifikasi visual; layar tanpa frame `project-defined`) |
+| NF-07 | Responsif | MASTER §7.5, D-17 | In Progress (drawer mobile F1 & layout F2–F4 `project-defined`) |
+| NF-08 | Validasi input & error handling | AGENTS §6 | In Progress (F1–F4 forms, upload magic-byte & transaksi) |
 | NF-09 | Seed data demo terpisah dari data nyata | MASTER §3.4, D-25 | Tested (F1) |
 | NF-10 | Build & lint lolos | AGENTS §6 | Tested (F1) |
 
@@ -98,12 +98,12 @@ Modul = nama modul implementasi yang diusulkan. Test = ID test yang direncanakan
 
 | Status | Jumlah |
 |---|---|
-| Analyzed | 37 |
+| Analyzed | 28 |
 | Waiting for Clarification | 0 |
-| Planned | 2 |
-| In Progress | 3 |
+| Planned | 1 |
+| In Progress | 4 |
 | Implemented | 0 |
-| Tested | 25 |
+| Tested | 34 |
 | Approved | 0 |
 | **Total** | **67** |
 

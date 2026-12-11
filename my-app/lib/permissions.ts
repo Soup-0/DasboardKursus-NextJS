@@ -39,12 +39,12 @@ export const NAV_ITEMS: Record<Peran, NavItem[]> = {
     {
       label: "Verifikasi Transfer",
       href: "/admin/pembayaran/transfer",
-      ready: false,
+      ready: true,
     },
     {
       label: "Pembayaran Tunai",
       href: "/admin/pembayaran/tunai",
-      ready: false,
+      ready: true,
     },
     { label: "Sertifikat", href: "/admin/sertifikat", ready: false },
   ],
@@ -52,7 +52,7 @@ export const NAV_ITEMS: Record<Peran, NavItem[]> = {
     { label: "Dashboard", href: "/peserta", ready: true, section: "PESERTA" },
     { label: "Kelas Tersedia", href: "/peserta/kelas", ready: true },
     { label: "Pendaftaran Saya", href: "/peserta/pendaftaran", ready: true },
-    { label: "Pembayaran", href: "/peserta/pembayaran", ready: false },
+    { label: "Pembayaran", href: "/peserta/pembayaran", ready: true },
     { label: "Kartu Peserta", href: "/peserta/kartu", ready: false },
     { label: "Nilai & Kelulusan", href: "/peserta/nilai", ready: false },
     { label: "Sertifikat", href: "/peserta/sertifikat", ready: false },
@@ -109,8 +109,11 @@ const ROUTE_TITLE_OVERRIDES: Record<string, string> = {
   "/admin/kelas": "Data Kelas dan Jadwal",
   "/admin/peserta": "Data Peserta",
   "/admin/pendaftaran": "Pendaftaran Masuk",
+  "/admin/pembayaran/transfer": "Verifikasi Transfer",
+  "/admin/pembayaran/tunai": "Catat Pembayaran Tunai",
   "/peserta/kelas": "Kelas Tersedia",
   "/peserta/pendaftaran": "Pendaftaran Saya",
+  "/peserta/pembayaran": "Pembayaran",
   "/instruktur/kelas": "Kelas Saya",
 };
 

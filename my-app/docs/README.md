@@ -1,6 +1,6 @@
 # Dokumentasi Proyek — Course Center Management System
 
-Status: **Phase 5 — F1 (fondasi + koreksi desain), F2 (Program, Kelas, Instruktur & Reset Email), dan F3 (Data Peserta & Pendaftaran) selesai, teruji end-to-end, dan terverifikasi visual terhadap Figma.** Seluruh keputusan P0 dan P1 sudah disetujui (D-01 s.d. D-25). Modul F4–F10 belum dimulai.
+Status: **Phase 5 — F1 (fondasi + koreksi desain), F2 (Program, Kelas, Instruktur & Reset Email), F3 (Data Peserta & Pendaftaran), dan F4 (Pembayaran & Verifikasi) selesai, teruji end-to-end, dan terverifikasi visual terhadap Figma.** Seluruh keputusan P0 dan P1 sudah disetujui (D-01 s.d. D-25). Modul F5–F10 belum dimulai.
 
 ## Sumber Kebenaran
 
@@ -27,6 +27,7 @@ Status: **Phase 5 — F1 (fondasi + koreksi desain), F2 (Program, Kelas, Instruk
 | `implementation/f2a-master-program-kelas.md` | Implementasi & hasil uji Program Kursus, Kelas & Jadwal, Kelas Saya |
 | `implementation/f2b-instruktur-reset-sandi.md` | Implementasi & hasil uji Instruktur, kebijakan sandi, dan reset via email |
 | `implementation/f3-peserta-pendaftaran.md` | Implementasi & hasil uji Data Peserta, Kelas Tersedia, dan Pendaftaran |
+| `implementation/f4-pembayaran.md` | Implementasi & hasil uji Pembayaran Transfer, Unggah Ulang, Verifikasi & Tunai |
 | `implementation/database-setup.md` | Panduan pemula membuat database + user aplikasi dan menguji koneksi |
 
 ## Aturan Status
@@ -51,11 +52,11 @@ Status: **Phase 5 — F1 (fondasi + koreksi desain), F2 (Program, Kelas, Instruk
 | Entitas ERD | 11 |
 | Class diagram | 13 |
 | Frame Figma utama | 27 (Low-fi) + 7 (IMK) |
-| Requirement `Analyzed` | 37 |
+| Requirement `Analyzed` | 28 |
 | Requirement `Waiting for Clarification` | 0 |
-| Requirement `Planned` | 2 |
-| Requirement `In Progress` | 3 |
-| Requirement `Tested` | 25 |
+| Requirement `Planned` | 1 |
+| Requirement `In Progress` | 4 |
+| Requirement `Tested` | 34 |
 
 ## Catatan
 

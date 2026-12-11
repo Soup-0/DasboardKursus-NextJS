@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { DataTable } from "@/components/ui/data-table";
 import { StatCard } from "@/components/ui/stat-card";
 import { StatusBadge, type BadgeTone } from "@/components/ui/status-badge";
@@ -63,14 +64,12 @@ export default async function AdminPage() {
               </td>
               <td className="px-4 py-3">{formatRupiah(item.jumlah)}</td>
               <td className="px-4 py-3">
-                <button
-                  type="button"
-                  disabled
-                  title="Verifikasi transfer akan tersedia pada fase F4"
-                  className="inline-flex cursor-not-allowed items-center rounded-[6px] bg-[#26658c] px-3 py-1.5 text-[12px] font-semibold text-white opacity-60"
+                <Link
+                  href="/admin/pembayaran/transfer"
+                  className="inline-flex items-center rounded-[6px] bg-[#26658c] px-3 py-1.5 text-[12px] font-semibold text-white transition-colors hover:bg-[#023859]"
                 >
                   Periksa
-                </button>
+                </Link>
               </td>
             </tr>
           ))}

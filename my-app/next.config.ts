@@ -9,6 +9,9 @@ const nextConfig: NextConfig = {
   cacheComponents: false,
   experimental: {
     agentFeedback: true,
+    serverActions: {
+      bodySizeLimit: "6mb",
+    },
   },
   turbopack: {
     rules: {

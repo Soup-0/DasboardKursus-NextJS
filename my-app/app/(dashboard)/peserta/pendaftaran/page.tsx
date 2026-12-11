@@ -85,32 +85,26 @@ export default async function PesertaPendaftaranPage({
                   Buka Kelas
                 </button>
               ) : item.status.aksiKind === "lihat" ? (
-                <button
-                  type="button"
-                  disabled
-                  title="Detail status pembayaran akan tersedia pada fase F4"
-                  className="inline-flex cursor-not-allowed items-center rounded-[6px] border border-[#26658c] bg-white px-3 py-1.5 text-[12px] font-semibold text-[#26658c] opacity-60"
+                <Link
+                  href="/peserta/pembayaran"
+                  className="inline-flex items-center rounded-[6px] border border-[#26658c] bg-white px-3 py-1.5 text-[12px] font-semibold text-[#26658c] transition-colors hover:bg-[#f3f9fb]"
                 >
                   Lihat Status
-                </button>
+                </Link>
               ) : item.status.aksiKind === "unggah-ulang" ? (
-                <button
-                  type="button"
-                  disabled
-                  title="Unggah ulang bukti bayar akan tersedia pada fase F4"
-                  className="inline-flex cursor-not-allowed items-center rounded-[6px] bg-[#26658c] px-3 py-1.5 text-[12px] font-semibold text-white opacity-60"
+                <Link
+                  href="/peserta/pembayaran"
+                  className="inline-flex items-center rounded-[6px] bg-[#26658c] px-3 py-1.5 text-[12px] font-semibold text-white transition-colors hover:bg-[#023859]"
                 >
                   Unggah Ulang
-                </button>
+                </Link>
               ) : (
-                <button
-                  type="button"
-                  disabled
-                  title="Pembayaran transfer akan tersedia pada fase F4"
-                  className="inline-flex cursor-not-allowed items-center rounded-[6px] bg-[#26658c] px-3 py-1.5 text-[12px] font-semibold text-white opacity-60"
+                <Link
+                  href="/peserta/pembayaran"
+                  className="inline-flex items-center rounded-[6px] bg-[#26658c] px-3 py-1.5 text-[12px] font-semibold text-white transition-colors hover:bg-[#023859]"
                 >
                   Bayar
-                </button>
+                </Link>
               )}
             </td>
           </tr>

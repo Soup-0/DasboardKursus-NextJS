@@ -41,14 +41,12 @@ export default async function PesertaPage() {
               agar pendaftaran aktif.
             </p>
             <div className="pt-1">
-              <button
-                type="button"
-                disabled
-                title="Modul pembayaran akan tersedia pada fase F4"
-                className="inline-flex cursor-not-allowed items-center rounded-[6px] bg-[#26658c] px-3 py-1.5 text-[12px] font-semibold text-white opacity-60"
+              <Link
+                href="/peserta/pembayaran"
+                className="inline-flex items-center rounded-[6px] bg-[#26658c] px-3 py-1.5 text-[12px] font-semibold text-white transition-colors hover:bg-[#023859]"
               >
                 Bayar Sekarang
-              </button>
+              </Link>
             </div>
           </>
         ) : (
@@ -110,14 +108,12 @@ export default async function PesertaPage() {
                       Buka Kelas
                     </button>
                   ) : (
-                    <button
-                      type="button"
-                      disabled
-                      title="Pembayaran akan tersedia pada fase F4"
-                      className="inline-flex cursor-not-allowed items-center rounded-[6px] bg-[#26658c] px-3 py-1.5 text-[12px] font-semibold text-white opacity-60"
+                    <Link
+                      href="/peserta/pembayaran"
+                      className="inline-flex items-center rounded-[6px] bg-[#26658c] px-3 py-1.5 text-[12px] font-semibold text-white transition-colors hover:bg-[#023859]"
                     >
                       Bayar
-                    </button>
+                    </Link>
                   )}
                 </td>
               </tr>
