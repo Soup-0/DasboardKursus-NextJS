@@ -88,11 +88,11 @@ Modul = nama modul implementasi yang diusulkan. Test = ID test yang direncanakan
 | NF-03 | Database sesuai ERD, reproducible | AGENTS §4.3 | Tested (F1) |
 | NF-04 | Upload file aman (bukti, materi, sertifikat) | DFD 3.1, 9.1, D-05 | Tested (F4 bukti & F7 materi magic-byte + anti-IDOR) |
 | NF-05 | PDF kartu/sertifikat/laporan (+ CSV laporan) | DFD 4.2, 6.3, 7.x, D-14..D-16, D-22..D-24 | Tested (F5 CR80, F8 Sertifikat A4, F9 Laporan PDF+CSV) |
-| NF-06 | Tampilan sesuai Figma 1440×1024 & 1280×832 | Figma, D-17, D-20 | In Progress (F1–F9 diverifikasi visual; final audit di F10) |
-| NF-07 | Responsif | MASTER §7.5, D-17 | In Progress (drawer mobile F1 & layout F2–F9 `project-defined`; final audit di F10) |
-| NF-08 | Validasi input & error handling | AGENTS §6 | In Progress (F1–F9 forms, upload, transaksi & laporan; test suite otomatis di F10) |
-| NF-09 | Seed data demo terpisah dari data nyata | MASTER §3.4, D-25 | Tested (F1) |
-| NF-10 | Build & lint lolos | AGENTS §6 | Tested (F1) |
+| NF-06 | Tampilan sesuai Figma 1440×1024 & 1280×832 | Figma, D-17, D-20 | Tested (F1–F10 diverifikasi visual 1440×900 & 1280×832; layar tanpa frame `project-defined`) |
+| NF-07 | Responsif | MASTER §7.5, D-17 | Tested (F1–F10 audit 390×844 & drawer mobile `project-defined`) |
+| NF-08 | Validasi input & error handling | AGENTS §6 | Tested (F1–F10 Zod, magic-byte, anti-XSS, transaksi & 26 test Vitest) |
+| NF-09 | Seed data demo terpisah dari data nyata | MASTER §3.4, D-25 | Tested (F1 + F10 migrasi formal) |
+| NF-10 | Build & lint lolos | AGENTS §6 | Tested (F1–F10 typecheck, lint, test, build) |
 
 ## 5. Ringkasan Status
 
@@ -101,10 +101,10 @@ Modul = nama modul implementasi yang diusulkan. Test = ID test yang direncanakan
 | Analyzed | 0 |
 | Waiting for Clarification | 0 |
 | Planned | 0 |
-| In Progress | 3 |
+| In Progress | 0 |
 | Implemented | 0 |
-| Tested | 64 |
+| Tested | 67 |
 | Approved | 0 |
 | **Total** | **67** |
 
-Angka di atas dihitung dari baris matriks Use Case (37) + DFD (9) + ERD (11) + Non-Functional (10) = 67 baris. Rincian akan diperbarui bertahap pada setiap fase F2–F10.
+Angka di atas dihitung dari baris matriks Use Case (37) + DFD (9) + ERD (11) + Non-Functional (10) = 67 baris. Seluruh 67/67 requirement telah teruji (`Tested`) hingga F10; status `Approved` menunggu persetujuan akhir pemilik proyek.

@@ -1,6 +1,6 @@
 # Rencana Teknis
 
-Status: **F1 s.d. F9 selesai (seluruh 37 Use Case, 9 DFD, dan 11 ERD teruji E2E & terverifikasi visual); siap masuk F10 (Integrasi, Migrasi Formal & Test Suite Otomatis).**
+Status: **F1 s.d. F10 selesai — seluruh 67/67 requirement `Tested`, migrasi Prisma formal sinkron, 26 test otomatis Vitest lulus, dan build produksi bersih.**
 Keputusan yang berlaku: **D-01 s.d. D-25** (lihat `docs/decisions/open-questions.md`).
 
 ## 1. Stack yang Sudah Ada
@@ -15,7 +15,7 @@ Keputusan yang berlaku: **D-01 s.d. D-25** (lihat `docs/decisions/open-questions
 | Config | `cacheComponents: false` (D-12), `agentFeedback: true` |
 | Database | PostgreSQL 17.6 + Prisma 6.19.3 (D-03) |
 | Auth | iron-session + bcrypt cost 12 (D-04) |
-| Testing | Belum ada suite permanen (`tests/` akan ditambahkan bertahap sebelum produksi) |
+| Testing | Vitest (`npm test` — 3 suite, 26 test lulus) + browser E2E per fase F1–F10 |
 
 Fondasi yang dipertahankan: Next.js + React + TypeScript + Tailwind. Tidak mengganti stack tanpa persetujuan.
 
@@ -179,7 +179,7 @@ Catatan token reset sandi (F2b / D-19): penyimpanan token reset (hash token + ka
 | **F7** | Pertemuan & materi (D-13, akses via detail kelas D-20) | UC-06, UC-18, UC-19 | **Selesai (E2E + visual Figma)** |
 | **F8** | Sertifikat (tanpa QR, D-15, D-23) | UC-16, UC-29–UC-31 | **Selesai (E2E + PDF A4 + visual Figma)** |
 | **F9** | Laporan (PDF + CSV, D-16, D-24) & penyempurnaan grafik dashboard | UC-32–UC-37, dashboard | **Selesai (E2E + PDF/CSV + visual Figma)** |
-| **F10** | Integrasi, migrasi formal, test suite otomatis, verifikasi visual penuh | Semua | **Berikutnya** (fase finalisasi) |
+| **F10** | Integrasi, migrasi formal, test suite otomatis, verifikasi visual penuh | Semua | **Selesai (migrasi formal, 26 test Vitest, audit 1280×832 & 390×844)** |
 
 Setiap fase mengikuti alur wajib: requirement → diagram → Figma → implementasi → validasi → permission → test → verifikasi visual → update traceability.
 

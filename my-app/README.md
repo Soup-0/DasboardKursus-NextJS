@@ -4,10 +4,10 @@ Aplikasi web manajemen tempat kursus berbasis Next.js, dibangun dari diagram
 sistem (Use Case, DFD, ERD, Class Diagram), desain Figma, dan keputusan pemilik
 proyek (`D-01` s.d. `D-25`).
 
-Status saat ini: **F1–F9 selesai, teruji end-to-end, dan terverifikasi visual.**
-Seluruh 37 Use Case, 9 proses DFD, dan 11 entitas ERD sudah aktif untuk keempat
-peran (Admin, Peserta, Instruktur, Pimpinan). Fase finalisasi **F10** (migrasi
-Prisma formal, test suite otomatis, dan audit akhir) menyusul.
+Status saat ini: **F1–F10 selesai — seluruh 67/67 requirement berstatus `Tested`.**
+Seluruh 37 Use Case, 9 proses DFD, 11 entitas ERD, migrasi Prisma formal, test
+suite otomatis Vitest (`npm test`, 26 test), serta audit desktop/mobile telah
+lulus. Menunggu peninjauan akhir pemilik proyek dan penentuan target deployment (`Q-20`).
 
 ## Akun Starter / Akun Uji (Lokal)
 
@@ -96,8 +96,10 @@ APP_URL="http://localhost:3000"
 | `npm start` | Jalankan hasil build |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript tanpa emit |
+| `npm test` | Test suite otomatis Vitest (26 test) |
 | `npm run db:test` | Uji koneksi Prisma (`SELECT 1`) |
-| `npm run db:push` | Terapkan skema Prisma |
+| `npx prisma migrate status` | Cek sinkronisasi migrasi Prisma formal |
+| `npm run db:push` | Terapkan skema Prisma (dev cepat) |
 | `npm run db:seed` | Seed 4 akun starter lokal |
 
 ## Struktur Singkat
@@ -128,11 +130,12 @@ my-app/
 - `docs/implementation/f7-pertemuan-materi.md` — F7 Pertemuan, Materi & Kontrol Akses
 - `docs/implementation/f8-sertifikat.md` — F8 Pengajuan, Persetujuan & Sertifikat A4 PDF
 - `docs/implementation/f9-laporan-dashboard.md` — F9 5 Laporan PDF/CSV & Grafik Dashboard
-- `docs/traceability/requirements-matrix.md` — matriks requirement (`64 Tested`, `0 Analyzed`)
+- `docs/implementation/f10-finalisasi.md` — F10 Migrasi Formal, Vitest & Audit Akhir
+- `docs/traceability/requirements-matrix.md` — matriks requirement (`67/67 Tested`)
 - `docs/decisions/open-questions.md` — keputusan pemilik (`D-01` s.d. `D-25`)
 - `AGENTS.md`, `MASTER_PROMPT.md` — aturan pengembangan
 
 ## Batasan yang Diketahui
 
-- Fase finalisasi **F10** (migrasi Prisma formal, test suite otomatis Vitest, dan audit akhir) belum dijalankan.
+- Target deployment produksi (`Q-20`) dan kredensial provider email produksi (`EMAIL_PROVIDER=resend|smtp`) menunggu konfigurasi saat siap rilis.
 - `npm audit` melaporkan kerentanan pada tooling CLI tertentu; perbaikan otomatis berisiko menurunkan versi dependency sehingga belum diterapkan.

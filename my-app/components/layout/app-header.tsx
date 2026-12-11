@@ -69,17 +69,17 @@ export function AppHeader({
           </svg>
         </button>
 
-        <h1 className="truncate text-[24px] font-semibold leading-normal text-[#010e21]">
+        <h1 className="truncate text-[18px] font-semibold leading-normal text-[#010e21] sm:text-[24px]">
           {title}
         </h1>
       </div>
 
-      <div className="flex shrink-0 items-center gap-5">
+      <div className="flex shrink-0 items-center gap-3 sm:gap-5">
         <button
           type="button"
           aria-label="Pesan (segera)"
           title="Pesan belum tersedia"
-          className="grid size-9 cursor-default place-items-center rounded-[6px] opacity-85 transition-colors hover:bg-[#f3f9fb]"
+          className="hidden size-9 cursor-default place-items-center rounded-[6px] opacity-85 transition-colors hover:bg-[#f3f9fb] sm:grid"
         >
           <Image src="/icons/chat.svg" alt="" width={24} height={24} />
         </button>
@@ -88,12 +88,12 @@ export function AppHeader({
           type="button"
           aria-label="Notifikasi (segera)"
           title="Notifikasi belum tersedia"
-          className="grid size-9 cursor-default place-items-center rounded-[6px] opacity-85 transition-colors hover:bg-[#f3f9fb]"
+          className="hidden size-9 cursor-default place-items-center rounded-[6px] opacity-85 transition-colors hover:bg-[#f3f9fb] sm:grid"
         >
           <Image src="/icons/bell.svg" alt="" width={24} height={24} />
         </button>
 
-        <div aria-hidden className="h-8 w-px bg-[#d3e3ea]" />
+        <div aria-hidden className="hidden h-8 w-px bg-[#d3e3ea] sm:block" />
 
         <div ref={menuRef} className="relative">
           <button

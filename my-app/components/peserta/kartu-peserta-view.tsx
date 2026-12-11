@@ -28,7 +28,7 @@ function Cr80CardPreview({ card }: { card: ParticipantCardItem }) {
       {/* Pratinjau proporsi kartu ID CR80 lanskap (85,6 x 54 mm -> rasio ~1.585:1) */}
       <div className="mx-auto w-full max-w-[460px]">
         <div
-          className="relative flex aspect-[856/540] w-full flex-col overflow-hidden rounded-[10px] border border-[#d3e3ea] bg-white shadow-[0_6px_20px_rgba(2,56,89,0.08)]"
+          className="relative flex w-full flex-col overflow-hidden rounded-[10px] border border-[#d3e3ea] bg-white shadow-[0_6px_20px_rgba(2,56,89,0.08)] sm:aspect-[856/540]"
           aria-label={`Pratinjau Kartu Peserta ${card.namaKelas}`}
         >
           {/* Header navy + accent stripe */}
