@@ -1,79 +1,150 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { logoutAction } from "@/app/(dashboard)/actions";
-import {
-  NAV_ITEMS,
-  ROLE_LABEL,
-  type Peran,
-} from "@/lib/permissions";
-import { inisial } from "@/lib/utils";
+import { getPageTitle, type Peran } from "@/lib/permissions";
 
 export function AppHeader({
   peran,
   nama,
-  email,
+  onOpenMenu,
 }: {
   peran: Peran;
   nama: string;
-  email: string;
+  onOpenMenu: () => void;
 }) {
   const pathname = usePathname();
-  const items = NAV_ITEMS[peran];
-  const current =
-    items.find(
-      (item) => pathname === item.href || pathname.startsWith(`${item.href}/`),
-    ) ?? items[0];
+  const title = getPageTitle(peran, pathname);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    function handlePointerDown(event: MouseEvent) {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setMenuOpen(false);
+      }
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-30 flex h-[72px] items-center justify-between gap-4 border-b border-[#d3e3ea] bg-white px-4 lg:px-6">
+    <header className="sticky top-0 z-30 flex h-[92px] items-center justify-between gap-4 border-b border-[#d3e3ea] bg-white px-6 lg:px-10">
       <div className="flex min-w-0 items-center gap-3">
-        <div className="grid h-9 w-9 place-items-center rounded-lg bg-[#26658c] text-sm font-semibold text-white lg:hidden">
-          SI
-        </div>
-        <div className="min-w-0">
-          <h1 className="truncate text-lg font-semibold text-[#011c40]">
-            {current?.label ?? "Dashboard"}
-          </h1>
-          <p className="text-xs text-[#6b8798]">{ROLE_LABEL[peran]}</p>
-        </div>
+        <button
+          type="button"
+          onClick={onOpenMenu}
+          aria-label="Buka menu navigasi"
+          className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-[6px] border border-[#d3e3ea] text-[#023859] hover:bg-[#f3f9fb] lg:hidden"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M3 5H17M3 10H17M3 15H17"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+            />
+          </svg>
+        </button>
+
+        <h1 className="truncate text-[24px] font-semibold leading-normal text-[#010e21]">
+          {title}
+        </h1>
       </div>
 
-      <details className="group relative">
-        <summary className="flex cursor-pointer list-none items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-[#f3f9fb] [&::-webkit-details-marker]:hidden">
-          <span className="grid h-8 w-8 place-items-center rounded-full bg-[#a7ebf2] text-xs font-semibold text-[#011c40]">
-            {inisial(nama)}
-          </span>
-          <span className="hidden text-left sm:block">
-            <span className="block max-w-40 truncate text-sm font-medium text-[#011c40]">
+      <div className="flex shrink-0 items-center gap-5">
+        <button
+          type="button"
+          aria-label="Pesan (segera)"
+          title="Pesan belum tersedia"
+          className="grid size-9 cursor-default place-items-center rounded-[6px] opacity-85 transition-colors hover:bg-[#f3f9fb]"
+        >
+          <Image src="/icons/chat.svg" alt="" width={24} height={24} />
+        </button>
+
+        <button
+          type="button"
+          aria-label="Notifikasi (segera)"
+          title="Notifikasi belum tersedia"
+          className="grid size-9 cursor-default place-items-center rounded-[6px] opacity-85 transition-colors hover:bg-[#f3f9fb]"
+        >
+          <Image src="/icons/bell.svg" alt="" width={24} height={24} />
+        </button>
+
+        <div aria-hidden className="h-8 w-px bg-[#d3e3ea]" />
+
+        <div ref={menuRef} className="relative">
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-expanded={menuOpen}
+            aria-haspopup="menu"
+            className="flex cursor-pointer items-center gap-3 rounded-[8px] px-1.5 py-1 transition-colors hover:bg-[#f3f9fb]"
+          >
+            <span className="grid size-10 shrink-0 place-items-center rounded-full border border-[#54acbf] bg-[#f3f9fb]">
+              <Image src="/icons/user.svg" alt="" width={24} height={24} />
+            </span>
+            <span className="hidden max-w-44 truncate text-[14px] font-semibold text-[#010e21] sm:block">
               {nama}
             </span>
-            <span className="block text-xs text-[#6b8798]">{email}</span>
-          </span>
-          <span aria-hidden className="text-[#6b8798]">
-            ▾
-          </span>
-        </summary>
+            <Image
+              src="/icons/chevron-down.svg"
+              alt=""
+              width={20}
+              height={20}
+              className="shrink-0"
+            />
+          </button>
 
-        <div className="absolute right-0 mt-2 w-48 overflow-hidden rounded-lg border border-[#d3e3ea] bg-white py-1 shadow-lg">
-          <Link
-            href="/profil"
-            className="block px-4 py-2 text-sm text-[#023859] hover:bg-[#f3f9fb]"
-          >
-            Profil Saya
-          </Link>
-          <div className="my-1 h-px bg-[#d3e3ea]" />
-          <form action={logoutAction}>
-            <button
-              type="submit"
-              className="block w-full px-4 py-2 text-left text-sm text-[#b42318] hover:bg-[#fdf3f2]"
+          {menuOpen ? (
+            <div
+              role="menu"
+              className="absolute right-0 mt-2 w-[200px] overflow-hidden rounded-[8px] border border-[#d3e3ea] bg-white py-1 shadow-lg"
             >
-              Keluar
-            </button>
-          </form>
+              <Link
+                href="/profil"
+                role="menuitem"
+                onClick={() => setMenuOpen(false)}
+                className="block px-4 py-2.5 text-[14px] text-[#010e21] transition-colors hover:bg-[#f3f9fb]"
+              >
+                Profil Saya
+              </Link>
+              <div className="my-0.5 h-px bg-[#d3e3ea]" />
+              <form action={logoutAction}>
+                <button
+                  type="submit"
+                  role="menuitem"
+                  className="block w-full cursor-pointer px-4 py-2.5 text-left text-[14px] text-[#b42318] transition-colors hover:bg-[#fdf3f2]"
+                >
+                  Keluar
+                </button>
+              </form>
+            </div>
+          ) : null}
         </div>
-      </details>
+      </div>
     </header>
   );
 }

@@ -13,10 +13,7 @@ export default async function LoginPage() {
   }
 
   return (
-    <AuthShell
-      title="Masuk ke akun Anda"
-      description="Gunakan email dan kata sandi yang terdaftar."
-    >
+    <AuthShell title="Masuk" description="Satu halaman login untuk semua peran">
       <LoginForm />
     </AuthShell>
   );

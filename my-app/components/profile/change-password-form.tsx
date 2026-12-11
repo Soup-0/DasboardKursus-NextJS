@@ -18,7 +18,7 @@ export function ChangePasswordForm() {
   );
 
   return (
-    <form action={formAction} className="space-y-4" noValidate>
+    <form action={formAction} className="space-y-3.5" noValidate>
       {state.error ? <Alert variant="error">{state.error}</Alert> : null}
       {state.success ? (
         <Alert variant="success">{state.success}</Alert>
@@ -31,6 +31,7 @@ export function ChangePasswordForm() {
           name="kataSandiLama"
           type="password"
           autoComplete="current-password"
+          placeholder="••••••••"
           invalid={Boolean(state.fieldErrors?.kataSandiLama)}
           required
         />
@@ -58,14 +59,15 @@ export function ChangePasswordForm() {
           name="konfirmasiKataSandi"
           type="password"
           autoComplete="new-password"
+          placeholder="Ulangi kata sandi baru"
           invalid={Boolean(state.fieldErrors?.konfirmasiKataSandi)}
           required
         />
         <FieldError messages={state.fieldErrors?.konfirmasiKataSandi} />
       </div>
 
-      <Button type="submit" disabled={pending}>
-        {pending ? "Menyimpan..." : "Simpan kata sandi"}
+      <Button type="submit" className="w-full" disabled={pending}>
+        {pending ? "Menyimpan..." : "Simpan Kata Sandi"}
       </Button>
     </form>
   );

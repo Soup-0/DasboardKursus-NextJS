@@ -25,45 +25,100 @@ export type NavItem = {
   label: string;
   href: string;
   ready: boolean;
+  section?: string;
 };
 
 export const NAV_ITEMS: Record<Peran, NavItem[]> = {
   ADMIN: [
-    { label: "Dashboard", href: "/admin", ready: true },
-    { label: "Profil Saya", href: "/profil", ready: true },
-    { label: "Data Program Kursus", href: "/admin/program", ready: false },
-    { label: "Data Instruktur & Akun", href: "/admin/instruktur", ready: false },
-    { label: "Data Kelas & Jadwal", href: "/admin/kelas", ready: false },
-    { label: "Data Peserta", href: "/admin/peserta", ready: false },
+    { label: "Dashboard", href: "/admin", ready: true, section: "ADMIN" },
+    { label: "Program Kursus", href: "/admin/program", ready: false },
+    { label: "Instruktur", href: "/admin/instruktur", ready: false },
+    { label: "Kelas & Jadwal", href: "/admin/kelas", ready: false },
+    { label: "Peserta", href: "/admin/peserta", ready: false },
     { label: "Pendaftaran Masuk", href: "/admin/pendaftaran", ready: false },
-    { label: "Pembayaran", href: "/admin/pembayaran", ready: false },
-    { label: "Pengajuan Sertifikat", href: "/admin/sertifikat", ready: false },
+    {
+      label: "Verifikasi Transfer",
+      href: "/admin/pembayaran/transfer",
+      ready: false,
+    },
+    {
+      label: "Pembayaran Tunai",
+      href: "/admin/pembayaran/tunai",
+      ready: false,
+    },
+    { label: "Sertifikat", href: "/admin/sertifikat", ready: false },
   ],
   PESERTA: [
-    { label: "Dashboard", href: "/peserta", ready: true },
-    { label: "Profil Saya", href: "/profil", ready: true },
+    { label: "Dashboard", href: "/peserta", ready: true, section: "PESERTA" },
     { label: "Kelas Tersedia", href: "/peserta/kelas", ready: false },
     { label: "Pendaftaran Saya", href: "/peserta/pendaftaran", ready: false },
     { label: "Pembayaran", href: "/peserta/pembayaran", ready: false },
     { label: "Kartu Peserta", href: "/peserta/kartu", ready: false },
-    { label: "Hasil Nilai", href: "/peserta/nilai", ready: false },
+    { label: "Nilai & Kelulusan", href: "/peserta/nilai", ready: false },
     { label: "Sertifikat", href: "/peserta/sertifikat", ready: false },
-    { label: "Materi Kelas", href: "/peserta/materi", ready: false },
   ],
   INSTRUKTUR: [
-    { label: "Dashboard", href: "/instruktur", ready: true },
-    { label: "Profil Saya", href: "/profil", ready: true },
-    { label: "Kelas & Jadwal Mengajar", href: "/instruktur/kelas", ready: false },
-    { label: "Input Nilai", href: "/instruktur/nilai", ready: false },
-    { label: "Pertemuan & Materi", href: "/instruktur/materi", ready: false },
+    {
+      label: "Dashboard",
+      href: "/instruktur",
+      ready: true,
+      section: "INSTRUKTUR",
+    },
+    { label: "Kelas Saya", href: "/instruktur/kelas", ready: false },
   ],
   PIMPINAN: [
-    { label: "Dashboard", href: "/pimpinan", ready: true },
-    { label: "Profil Saya", href: "/profil", ready: true },
-    { label: "Persetujuan Sertifikat", href: "/pimpinan/sertifikat", ready: false },
-    { label: "Laporan", href: "/pimpinan/laporan", ready: false },
+    { label: "Dashboard", href: "/pimpinan", ready: true, section: "PIMPINAN" },
+    {
+      label: "Persetujuan Sertifikat",
+      href: "/pimpinan/sertifikat",
+      ready: false,
+    },
+    {
+      label: "Laporan Peserta",
+      href: "/pimpinan/laporan/peserta",
+      ready: false,
+      section: "LAPORAN",
+    },
+    {
+      label: "Laporan Kelas & Jadwal",
+      href: "/pimpinan/laporan/kelas",
+      ready: false,
+    },
+    {
+      label: "Laporan Pembayaran",
+      href: "/pimpinan/laporan/pembayaran",
+      ready: false,
+    },
+    {
+      label: "Laporan Nilai & Kelulusan",
+      href: "/pimpinan/laporan/nilai",
+      ready: false,
+    },
+    {
+      label: "Laporan Sertifikat",
+      href: "/pimpinan/laporan/sertifikat",
+      ready: false,
+    },
   ],
 };
+
+export function getPageTitle(peran: Peran, pathname: string): string {
+  if (pathname === "/profil" || pathname.startsWith("/profil/")) {
+    return "Profil Saya";
+  }
+
+  const items = NAV_ITEMS[peran];
+  const exact = items.find((item) => item.href === pathname);
+  if (exact) return exact.label;
+
+  const nested = items.find(
+    (item) =>
+      item.href !== ROLE_HOME[peran] && pathname.startsWith(`${item.href}/`),
+  );
+  if (nested) return nested.label;
+
+  return "Dashboard";
+}
 
 export function isPeran(value: unknown): value is Peran {
   return (

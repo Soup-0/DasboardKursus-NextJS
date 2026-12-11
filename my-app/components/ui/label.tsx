@@ -1,10 +1,13 @@
 import type { LabelHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
-export function Label({ className, ...props }: LabelHTMLAttributes<HTMLLabelElement>) {
+export function Label({
+  className,
+  ...props
+}: LabelHTMLAttributes<HTMLLabelElement>) {
   return (
     <label
-      className={cn("text-sm font-medium text-[#011c40]", className)}
+      className={cn("text-[13px] font-semibold text-[#010e21]", className)}
       {...props}
     />
   );

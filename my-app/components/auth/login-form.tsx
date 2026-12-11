@@ -44,7 +44,7 @@ export function LoginForm() {
           name="kataSandi"
           type="password"
           autoComplete="current-password"
-          placeholder="Masukkan kata sandi"
+          placeholder="••••••••"
           invalid={Boolean(state.fieldErrors?.kataSandi)}
           required
         />
@@ -55,12 +55,20 @@ export function LoginForm() {
         {pending ? "Memproses..." : "Masuk"}
       </Button>
 
-      <p className="text-center text-sm text-[#48697d]">
-        Belum punya akun?{" "}
-        <Link href="/registrasi" className="font-medium text-[#26658c]">
-          Registrasi peserta
-        </Link>
-      </p>
+      <div className="space-y-2 pt-1 text-[13px] text-[#010e21]">
+        <p>
+          Belum punya akun?{" "}
+          <Link
+            href="/registrasi"
+            className="font-semibold text-[#26658c] hover:underline"
+          >
+            Daftar sebagai Peserta
+          </Link>
+        </p>
+        <p className="text-[12px] text-[#4a6478]">
+          Lupa kata sandi? Hubungi Admin untuk pengiriman tautan reset.
+        </p>
+      </div>
     </form>
   );
 }

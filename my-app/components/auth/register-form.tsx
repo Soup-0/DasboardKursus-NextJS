@@ -20,7 +20,7 @@ export function RegisterForm() {
   );
 
   return (
-    <form action={formAction} className="space-y-4" noValidate>
+    <form action={formAction} className="space-y-3.5" noValidate>
       {state.error ? <Alert variant="error">{state.error}</Alert> : null}
 
       <div className="space-y-1.5">
@@ -52,20 +52,18 @@ export function RegisterForm() {
         <FieldError messages={state.fieldErrors?.email} />
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="space-y-1.5">
-          <Label htmlFor="noHp">Nomor HP</Label>
-          <Input
-            id="noHp"
-            name="noHp"
-            type="tel"
-            autoComplete="tel"
-            placeholder="08xxxxxxxxxx"
-            defaultValue={state.values?.noHp}
-            invalid={Boolean(state.fieldErrors?.noHp)}
-          />
-          <FieldError messages={state.fieldErrors?.noHp} />
-        </div>
+      <div className="space-y-1.5">
+        <Label htmlFor="noHp">Nomor HP</Label>
+        <Input
+          id="noHp"
+          name="noHp"
+          type="tel"
+          autoComplete="tel"
+          placeholder="08xxxxxxxxxx"
+          defaultValue={state.values?.noHp}
+          invalid={Boolean(state.fieldErrors?.noHp)}
+        />
+        <FieldError messages={state.fieldErrors?.noHp} />
       </div>
 
       <div className="space-y-1.5">
@@ -110,12 +108,15 @@ export function RegisterForm() {
       </div>
 
       <Button type="submit" className="w-full" disabled={pending}>
-        {pending ? "Memproses..." : "Daftar sebagai peserta"}
+        {pending ? "Memproses..." : "Daftar sebagai Peserta"}
       </Button>
 
-      <p className="text-center text-sm text-[#48697d]">
+      <p className="pt-1 text-[13px] text-[#010e21]">
         Sudah punya akun?{" "}
-        <Link href="/login" className="font-medium text-[#26658c]">
+        <Link
+          href="/login"
+          className="font-semibold text-[#26658c] hover:underline"
+        >
           Masuk
         </Link>
       </p>

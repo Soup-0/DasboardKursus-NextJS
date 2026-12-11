@@ -14,7 +14,7 @@ export default async function RegistrasiPage() {
 
   return (
     <AuthShell
-      title="Registrasi peserta"
+      title="Registrasi Peserta"
       description="Buat akun untuk mendaftar kelas dan mengakses materi."
     >
       <RegisterForm />
