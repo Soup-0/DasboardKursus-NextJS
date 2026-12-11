@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { DataTable } from "@/components/ui/data-table";
 import { StatCard } from "@/components/ui/stat-card";
 import { getInstrukturDashboardData } from "@/lib/dashboard";
@@ -42,14 +43,12 @@ export default async function InstrukturPage() {
               <td className="px-4 py-3">{item.jadwal}</td>
               <td className="px-4 py-3">{item.pesertaAktif}</td>
               <td className="px-4 py-3">
-                <button
-                  type="button"
-                  disabled
-                  title="Detail kelas instruktur akan tersedia pada fase berikutnya"
-                  className="inline-flex cursor-not-allowed items-center rounded-[6px] border border-[#26658c] bg-white px-3 py-1.5 text-[12px] font-semibold text-[#26658c] opacity-60"
+                <Link
+                  href={`/instruktur/kelas/${item.id}`}
+                  className="inline-flex items-center rounded-[6px] border border-[#26658c] bg-white px-3 py-1.5 text-[12px] font-semibold text-[#26658c] transition-colors hover:bg-[#f3f9fb]"
                 >
                   Buka Kelas
-                </button>
+                </Link>
               </td>
             </tr>
           ))}

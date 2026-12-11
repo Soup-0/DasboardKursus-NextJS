@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { DataTable } from "@/components/ui/data-table";
 import { listClassesForInstruktur } from "@/lib/classes";
 import { requireRole } from "@/lib/session";
@@ -41,14 +42,12 @@ export default async function InstrukturKelasPage() {
               {item.pesertaAktif} / {item.kuota}
             </td>
             <td className="px-4 py-3">
-              <button
-                type="button"
-                disabled
-                title="Daftar peserta, materi, dan input nilai akan aktif pada fase F6–F7"
-                className="inline-flex cursor-not-allowed items-center rounded-[6px] bg-[#26658c] px-3 py-1.5 text-[12px] font-semibold text-white opacity-60"
+              <Link
+                href={`/instruktur/kelas/${item.id}`}
+                className="inline-flex items-center rounded-[6px] bg-[#26658c] px-3 py-1.5 text-[12px] font-semibold text-white transition-colors hover:bg-[#023859]"
               >
                 Buka Kelas
-              </button>
+              </Link>
             </td>
           </tr>
         ))}

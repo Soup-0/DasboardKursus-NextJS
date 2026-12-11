@@ -54,7 +54,7 @@ export const NAV_ITEMS: Record<Peran, NavItem[]> = {
     { label: "Pendaftaran Saya", href: "/peserta/pendaftaran", ready: true },
     { label: "Pembayaran", href: "/peserta/pembayaran", ready: true },
     { label: "Kartu Peserta", href: "/peserta/kartu", ready: true },
-    { label: "Nilai & Kelulusan", href: "/peserta/nilai", ready: false },
+    { label: "Nilai & Kelulusan", href: "/peserta/nilai", ready: true },
     { label: "Sertifikat", href: "/peserta/sertifikat", ready: false },
   ],
   INSTRUKTUR: [
@@ -115,6 +115,7 @@ const ROUTE_TITLE_OVERRIDES: Record<string, string> = {
   "/peserta/pendaftaran": "Pendaftaran Saya",
   "/peserta/pembayaran": "Pembayaran",
   "/peserta/kartu": "Kartu Peserta",
+  "/peserta/nilai": "Nilai & Kelulusan",
   "/instruktur/kelas": "Kelas Saya",
 };
 
