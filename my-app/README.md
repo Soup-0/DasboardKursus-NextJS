@@ -4,24 +4,22 @@ Aplikasi web manajemen tempat kursus berbasis Next.js, dibangun dari diagram
 sistem (Use Case, DFD, ERD, Class Diagram), desain Figma, dan keputusan pemilik
 proyek (`D-01` s.d. `D-25`).
 
-Status saat ini: **F1–F5 selesai, teruji end-to-end, dan terverifikasi visual.**
-Modul yang sudah aktif: autentikasi & profil (F1), Program Kursus & Kelas/Jadwal
-(F2a), Instruktur & Reset Sandi via Email (F2b), Data Peserta & Pendaftaran
-mandiri/manual (F3), Pembayaran Transfer/Unggah Ulang/Verifikasi/Tunai (F4), dan
-Kartu Peserta CR80 PDF (F5). Modul F6–F10 (Nilai & Kelulusan, Pertemuan &
-Materi, Sertifikat, Laporan PDF/CSV, finalisasi) menyusul.
+Status saat ini: **F1–F9 selesai, teruji end-to-end, dan terverifikasi visual.**
+Seluruh 37 Use Case, 9 proses DFD, dan 11 entitas ERD sudah aktif untuk keempat
+peran (Admin, Peserta, Instruktur, Pimpinan). Fase finalisasi **F10** (migrasi
+Prisma formal, test suite otomatis, dan audit akhir) menyusul.
 
 ## Akun Starter / Akun Uji (Lokal)
 
 Akun berikut dibuat otomatis oleh `npm run db:seed` ([prisma/seed.mjs](prisma/seed.mjs))
 untuk login dan pengujian lokal di <http://localhost:3000/login>:
 
-| Peran | Nama | Email | Kata Sandi | Rute Awal | Modul Aktif (F1–F5) |
+| Peran | Nama | Email | Kata Sandi | Rute Awal | Modul Aktif (F1–F9) |
 |---|---|---|---|---|---|
-| **Admin** | Administrator | `admin@kursus.test` | `Admin123!` | `/admin` | Dashboard, Program Kursus, Instruktur & Reset Email, Kelas & Jadwal, Peserta, Pendaftaran Masuk, Verifikasi Transfer, Pembayaran Tunai |
-| **Peserta** | Peserta Contoh | `peserta@kursus.test` | `Peserta123!` | `/peserta` | Dashboard, Kelas Tersedia, Detail & Daftar Kelas, Pendaftaran Saya, Pembayaran (Transfer & Unggah Ulang), Kartu Peserta CR80 (PDF) |
-| **Instruktur** | Instruktur Contoh | `instruktur@kursus.test` | `Instruktur123!` | `/instruktur` | Dashboard, Kelas Saya (Jadwal Mengajar) |
-| **Pimpinan** | Pimpinan Kursus | `pimpinan@kursus.test` | `Pimpinan123!` | `/pimpinan` | Dashboard Pimpinan, Profil Saya *(persetujuan sertifikat & laporan menyusul di F8–F9)* |
+| **Admin** | Administrator | `admin@kursus.test` | `Admin123!` | `/admin` | Dashboard, Program Kursus, Instruktur & Reset Email, Kelas & Jadwal, Peserta, Pendaftaran Masuk, Verifikasi Transfer, Pembayaran Tunai, Pengajuan Sertifikat |
+| **Peserta** | Peserta Contoh | `peserta@kursus.test` | `Peserta123!` | `/peserta` | Dashboard, Kelas Tersedia, Detail Kelas & Materi, Pendaftaran Saya, Pembayaran (Transfer & Unggah Ulang), Kartu Peserta CR80 (PDF), Nilai & Kelulusan, Sertifikat A4 (PDF) |
+| **Instruktur** | Instruktur Contoh | `instruktur@kursus.test` | `Instruktur123!` | `/instruktur` | Dashboard, Kelas Saya (Daftar Peserta, Kelola Pertemuan & Materi, Input Nilai & Kelulusan) |
+| **Pimpinan** | Pimpinan Kursus | `pimpinan@kursus.test` | `Pimpinan123!` | `/pimpinan` | Dashboard & Grafik Live, Persetujuan Sertifikat, 5 Laporan (Peserta, Kelas, Pembayaran, Nilai, Sertifikat — PDF & CSV) |
 
 > **Catatan keamanan:** Akun di atas adalah data fiktif khusus pengembangan lokal
 > (`D-25`). **Jangan pernah dipakai di produksi**, dan jangan jalankan ulang
@@ -126,11 +124,15 @@ my-app/
 - `docs/implementation/f3-peserta-pendaftaran.md` — F3 Peserta & Pendaftaran
 - `docs/implementation/f4-pembayaran.md` — F4 Pembayaran Transfer, Verifikasi & Tunai
 - `docs/implementation/f5-kartu-peserta.md` — F5 Kartu Peserta CR80 PDF
-- `docs/traceability/requirements-matrix.md` — matriks requirement (`37 Tested`, `25 Analyzed`)
+- `docs/implementation/f6-nilai-kelulusan.md` — F6 Daftar Peserta & Nilai/Kelulusan
+- `docs/implementation/f7-pertemuan-materi.md` — F7 Pertemuan, Materi & Kontrol Akses
+- `docs/implementation/f8-sertifikat.md` — F8 Pengajuan, Persetujuan & Sertifikat A4 PDF
+- `docs/implementation/f9-laporan-dashboard.md` — F9 5 Laporan PDF/CSV & Grafik Dashboard
+- `docs/traceability/requirements-matrix.md` — matriks requirement (`64 Tested`, `0 Analyzed`)
 - `docs/decisions/open-questions.md` — keputusan pemilik (`D-01` s.d. `D-25`)
 - `AGENTS.md`, `MASTER_PROMPT.md` — aturan pengembangan
 
 ## Batasan yang Diketahui
 
-- Modul F6–F10 (Nilai & Kelulusan, Pertemuan & Materi, Sertifikat, Laporan PDF/CSV, test suite otomatis & migrasi formal) belum diimplementasikan; menu terkait ditandai `"Segera"`.
+- Fase finalisasi **F10** (migrasi Prisma formal, test suite otomatis Vitest, dan audit akhir) belum dijalankan.
 - `npm audit` melaporkan kerentanan pada tooling CLI tertentu; perbaikan otomatis berisiko menurunkan versi dependency sehingga belum diterapkan.

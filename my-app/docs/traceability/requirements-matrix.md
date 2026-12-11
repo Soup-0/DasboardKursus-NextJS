@@ -42,12 +42,12 @@ Modul = nama modul implementasi yang diusulkan. Test = ID test yang direncanakan
 | UC-29 | Buat Pengajuan Sertifikat | Use Case `uc-n31` | DFD 6.1 | AD8 `2:1674` | `certificates` | TC-CERT-03 | Tested (F8 + visual) |
 | UC-30 | Proses Persetujuan Sertifikat | Use Case `uc-n32` | DFD 6.2 | PM1 `2:2327` | `certificates` | TC-CERT-04 | Tested (F8 + visual, D-23) |
 | UC-31 | Tolak Sertifikat dengan Alasan | Use Case `uc-n33` | DFD 6.2 | PM1 `2:2327` | `certificates` | TC-CERT-05 | Tested (F8 + visual) |
-| UC-32 | Buat Laporan Peserta | Use Case `uc-n34` | DFD 7.1 | PM2 `2:2426` | `reports` | TC-REP-01 | Analyzed (D-16, D-24) |
-| UC-33 | Buat Laporan Kelas dan Jadwal | Use Case `uc-n35` | DFD 7.2 | PM3 `2:2533` | `reports` | TC-REP-02 | Analyzed (D-16, D-24) |
-| UC-34 | Buat Laporan Pembayaran | Use Case `uc-n36` | DFD 7.3 | PM4 `2:2672` | `reports` | TC-REP-03 | Analyzed (D-16, D-24) |
-| UC-35 | Buat Laporan Nilai dan Kelulusan | Use Case `uc-n37` | DFD 7.4 | PM5 `2:2822` | `reports` | TC-REP-04 | Analyzed (D-16, D-24) |
-| UC-36 | Buat Laporan Sertifikat | Use Case `uc-n38` | DFD 7.5 | PM6 `2:2956` | `reports` | TC-REP-05 | Analyzed (D-16, D-24) |
-| UC-37 | Cetak dan Unduh Laporan | Use Case `uc-n39` | DFD 7.1–7.5 | PM2–PM6 | `reports` | TC-REP-06 | Analyzed (D-16, D-24) |
+| UC-32 | Buat Laporan Peserta | Use Case `uc-n34` | DFD 7.1 | PM2 `2:2426` | `reports` | TC-REP-01 | Tested (F9 + visual, D-16, D-24) |
+| UC-33 | Buat Laporan Kelas dan Jadwal | Use Case `uc-n35` | DFD 7.2 | PM3 `2:2533` | `reports` | TC-REP-02 | Tested (F9 + visual, D-16, D-24) |
+| UC-34 | Buat Laporan Pembayaran | Use Case `uc-n36` | DFD 7.3 | PM4 `2:2672` | `reports` | TC-REP-03 | Tested (F9 + visual, D-16, D-24) |
+| UC-35 | Buat Laporan Nilai dan Kelulusan | Use Case `uc-n37` | DFD 7.4 | PM5 `2:2822` | `reports` | TC-REP-04 | Tested (F9 + visual, D-16, D-24) |
+| UC-36 | Buat Laporan Sertifikat | Use Case `uc-n38` | DFD 7.5 | PM6 `2:2956` | `reports` | TC-REP-05 | Tested (F9 + visual, D-16, D-24) |
+| UC-37 | Cetak dan Unduh Laporan | Use Case `uc-n39` | DFD 7.1–7.5 | PM2–PM6 | `reports` | TC-REP-06 | Tested (F9 PDF+CSV, D-16, D-24) |
 
 ## 2. Matriks Proses DFD
 
@@ -59,7 +59,7 @@ Modul = nama modul implementasi yang diusulkan. Test = ID test yang direncanakan
 | DFD-4.0 | Pembuatan Kartu Peserta | permintaan kartu | kartu, status pendaftaran | D1, D2, D4, D5 | Tested (F5) |
 | DFD-5.0 | Pengolahan Nilai | daftar peserta, nilai akhir | hasil nilai, status kelulusan | D1, D2, D4, D5, D7, D8 | Tested (F6) |
 | DFD-6.0 | Penerbitan Sertifikat | permintaan, keputusan | sertifikat, status pengajuan | D1, D2, D5, D7, D8 | Tested (F8) |
-| DFD-7.0 | Laporan dan Dashboard | periode, permintaan dashboard | laporan, PDF/CSV, ringkasan | D1–D8 | Analyzed |
+| DFD-7.0 | Laporan dan Dashboard | periode, permintaan dashboard | laporan, PDF/CSV, ringkasan | D1–D8 | Tested (F9) |
 | DFD-8.0 | Kelola Akun & Autentikasi | data akun, reset sandi via email | hasil login, profil, tautan reset email | D1, D3, D9 (+ token reset) | Tested (F1 + F2b) |
 | DFD-9.0 | Kelola Materi Kelas | data pertemuan & materi, permintaan materi | daftar & isi materi | D4, D5, D10 | Tested (F7, D-13) |
 
@@ -87,10 +87,10 @@ Modul = nama modul implementasi yang diusulkan. Test = ID test yang direncanakan
 | NF-02 | Otorisasi server-side per peran | Use Case, AGENTS §8 | Tested (F1) |
 | NF-03 | Database sesuai ERD, reproducible | AGENTS §4.3 | Tested (F1) |
 | NF-04 | Upload file aman (bukti, materi, sertifikat) | DFD 3.1, 9.1, D-05 | Tested (F4 bukti & F7 materi magic-byte + anti-IDOR) |
-| NF-05 | PDF kartu/sertifikat/laporan (+ CSV laporan) | DFD 4.2, 6.3, 7.x, D-14..D-16, D-22..D-24 | In Progress (F5 CR80 & F8 Sertifikat A4 PDF teruji; laporan PDF+CSV menyusul F9) |
-| NF-06 | Tampilan sesuai Figma 1440×1024 & 1280×832 | Figma, D-17, D-20 | In Progress (F1–F8 diverifikasi visual; layar tanpa frame `project-defined`) |
-| NF-07 | Responsif | MASTER §7.5, D-17 | In Progress (drawer mobile F1 & layout F2–F8 `project-defined`) |
-| NF-08 | Validasi input & error handling | AGENTS §6 | In Progress (F1–F8 forms, upload magic-byte, anti-XSS, transaksi & sertifikat) |
+| NF-05 | PDF kartu/sertifikat/laporan (+ CSV laporan) | DFD 4.2, 6.3, 7.x, D-14..D-16, D-22..D-24 | Tested (F5 CR80, F8 Sertifikat A4, F9 Laporan PDF+CSV) |
+| NF-06 | Tampilan sesuai Figma 1440×1024 & 1280×832 | Figma, D-17, D-20 | In Progress (F1–F9 diverifikasi visual; final audit di F10) |
+| NF-07 | Responsif | MASTER §7.5, D-17 | In Progress (drawer mobile F1 & layout F2–F9 `project-defined`; final audit di F10) |
+| NF-08 | Validasi input & error handling | AGENTS §6 | In Progress (F1–F9 forms, upload, transaksi & laporan; test suite otomatis di F10) |
 | NF-09 | Seed data demo terpisah dari data nyata | MASTER §3.4, D-25 | Tested (F1) |
 | NF-10 | Build & lint lolos | AGENTS §6 | Tested (F1) |
 
@@ -98,12 +98,12 @@ Modul = nama modul implementasi yang diusulkan. Test = ID test yang direncanakan
 
 | Status | Jumlah |
 |---|---|
-| Analyzed | 7 |
+| Analyzed | 0 |
 | Waiting for Clarification | 0 |
 | Planned | 0 |
-| In Progress | 4 |
+| In Progress | 3 |
 | Implemented | 0 |
-| Tested | 56 |
+| Tested | 64 |
 | Approved | 0 |
 | **Total** | **67** |
 

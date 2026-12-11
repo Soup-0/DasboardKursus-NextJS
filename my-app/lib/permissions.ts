@@ -76,28 +76,28 @@ export const NAV_ITEMS: Record<Peran, NavItem[]> = {
     {
       label: "Laporan Peserta",
       href: "/pimpinan/laporan/peserta",
-      ready: false,
+      ready: true,
       section: "LAPORAN",
     },
     {
       label: "Laporan Kelas & Jadwal",
       href: "/pimpinan/laporan/kelas",
-      ready: false,
+      ready: true,
     },
     {
       label: "Laporan Pembayaran",
       href: "/pimpinan/laporan/pembayaran",
-      ready: false,
+      ready: true,
     },
     {
       label: "Laporan Nilai & Kelulusan",
       href: "/pimpinan/laporan/nilai",
-      ready: false,
+      ready: true,
     },
     {
       label: "Laporan Sertifikat",
       href: "/pimpinan/laporan/sertifikat",
-      ready: false,
+      ready: true,
     },
   ],
 };
@@ -120,6 +120,11 @@ const ROUTE_TITLE_OVERRIDES: Record<string, string> = {
   "/peserta/sertifikat": "Sertifikat",
   "/instruktur/kelas": "Kelas Saya",
   "/pimpinan/sertifikat": "Persetujuan Sertifikat",
+  "/pimpinan/laporan/peserta": "Laporan Peserta",
+  "/pimpinan/laporan/kelas": "Laporan Kelas dan Jadwal",
+  "/pimpinan/laporan/pembayaran": "Laporan Pembayaran",
+  "/pimpinan/laporan/nilai": "Laporan Nilai dan Kelulusan",
+  "/pimpinan/laporan/sertifikat": "Laporan Sertifikat",
 };
 
 export function getPageTitle(peran: Peran, pathname: string): string {
