@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ClassMaterialsSection } from "@/components/peserta/class-materials-section";
 import { EnrollClassCard } from "@/components/peserta/enroll-class-card";
 import { Card } from "@/components/ui/card";
+import { StatusBadge } from "@/components/ui/status-badge";
+import { getPesertaClassMaterialsAccess } from "@/lib/materials";
 import { getAvailableClassDetailForPeserta } from "@/lib/registrations";
 import { requireRole } from "@/lib/session";
 import { formatRupiah } from "@/lib/utils";
@@ -16,20 +19,30 @@ export default async function PesertaKelasDetailPage({
   const session = await requireRole("PESERTA");
   const { id } = await params;
 
-  const kelas = await getAvailableClassDetailForPeserta(session.akunId, id);
+  const [kelas, materialsAccess] = await Promise.all([
+    getAvailableClassDetailForPeserta(session.akunId, id),
+    getPesertaClassMaterialsAccess(session.akunId, id),
+  ]);
+
   if (!kelas) {
     notFound();
   }
 
   return (
-    <div className="space-y-5">
-      <Link
-        href="/peserta/kelas"
-        className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#26658c] hover:underline"
-      >
-        <span aria-hidden>←</span>
-        <span>Kembali ke Kelas Tersedia</span>
-      </Link>
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <Link
+          href={materialsAccess.allowed ? "/peserta/pendaftaran" : "/peserta/kelas"}
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#26658c] hover:underline"
+        >
+          <span aria-hidden>←</span>
+          <span>
+            {materialsAccess.allowed
+              ? "Kembali ke Pendaftaran Saya"
+              : "Kembali ke Kelas Tersedia"}
+          </span>
+        </Link>
+      </div>
 
       <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
         <Card className="flex-1 space-y-5 p-6">
@@ -86,13 +99,44 @@ export default async function PesertaKelasDetailPage({
           </dl>
         </Card>
 
-        <EnrollClassCard
-          kelasId={kelas.id}
-          biaya={kelas.biaya}
-          sisaKuota={kelas.sisaKuota}
-          sudahTerdaftar={kelas.sudahTerdaftar}
-        />
+        {materialsAccess.allowed ? (
+          <Card className="w-full shrink-0 space-y-4 p-6 lg:w-[340px]">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-[16px] font-semibold text-[#010e21]">
+                Status Kelas
+              </h3>
+              <StatusBadge tone="success">Aktif</StatusBadge>
+            </div>
+            <p className="text-[13px] text-[#4a6478]">
+              Pembayaran Anda telah terverifikasi. Seluruh materi kelas pada
+              halaman ini sudah terbuka untuk Anda.
+            </p>
+            <div className="flex flex-col gap-2">
+              <Link
+                href="/peserta/kartu"
+                className="inline-flex h-[40px] w-full items-center justify-center rounded-[6px] bg-[#26658c] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#023859]"
+              >
+                Cetak Kartu Peserta
+              </Link>
+              <Link
+                href="/peserta/nilai"
+                className="inline-flex h-[40px] w-full items-center justify-center rounded-[6px] border border-[#26658c] bg-white px-4 text-[13px] font-semibold text-[#26658c] transition-colors hover:bg-[#f3f9fb]"
+              >
+                Lihat Nilai &amp; Kelulusan
+              </Link>
+            </div>
+          </Card>
+        ) : (
+          <EnrollClassCard
+            kelasId={kelas.id}
+            biaya={kelas.biaya}
+            sisaKuota={kelas.sisaKuota}
+            sudahTerdaftar={kelas.sudahTerdaftar}
+          />
+        )}
       </div>
+
+      <ClassMaterialsSection access={materialsAccess} />
     </div>
   );
 }

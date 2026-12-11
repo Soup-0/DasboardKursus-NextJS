@@ -46,14 +46,16 @@ export function ClassDetailHeader({
           Daftar Peserta
         </Link>
 
-        <button
-          type="button"
-          disabled
-          title="Pengelolaan pertemuan dan materi aktif pada fase F7"
-          className="inline-flex cursor-not-allowed items-center rounded-[6px] border border-[#d3e3ea] bg-white px-4 py-2 text-[13px] font-normal text-[#4a6478] opacity-65"
+        <Link
+          href={`/instruktur/kelas/${kelasId}/materi`}
+          className={
+            activeTab === "materi"
+              ? "inline-flex items-center rounded-[6px] bg-[#26658c] px-4 py-2 text-[13px] font-semibold text-white"
+              : "inline-flex items-center rounded-[6px] border border-[#d3e3ea] bg-white px-4 py-2 text-[13px] font-normal text-[#010e21] transition-colors hover:bg-[#f3f9fb]"
+          }
         >
           Materi
-        </button>
+        </Link>
 
         <Link
           href={`/instruktur/kelas/${kelasId}/nilai`}

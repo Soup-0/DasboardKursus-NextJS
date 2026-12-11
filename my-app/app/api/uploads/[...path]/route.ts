@@ -83,6 +83,7 @@ export async function GET(
           idKelas: materi.pertemuan.idKelas,
           peserta: { idAkun: session.akunId },
           statusPendaftaran: "AKTIF",
+          statusPembayaran: "LUNAS",
         },
         select: { id: true },
       });

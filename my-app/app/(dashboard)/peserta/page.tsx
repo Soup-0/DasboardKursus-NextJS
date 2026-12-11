@@ -120,14 +120,12 @@ export default async function PesertaPage() {
                 </td>
                 <td className="px-4 py-3">
                   {aktif ? (
-                    <button
-                      type="button"
-                      disabled
-                      title="Detail kelas akan tersedia pada fase berikutnya"
-                      className="inline-flex cursor-not-allowed items-center rounded-[6px] border border-[#26658c] bg-white px-3 py-1.5 text-[12px] font-semibold text-[#26658c] opacity-60"
+                    <Link
+                      href={`/peserta/kelas/${item.kelas.id}#materi`}
+                      className="inline-flex items-center rounded-[6px] border border-[#26658c] bg-white px-3 py-1.5 text-[12px] font-semibold text-[#26658c] transition-colors hover:bg-[#f3f9fb]"
                     >
                       Buka Kelas
-                    </button>
+                    </Link>
                   ) : (
                     <Link
                       href="/peserta/pembayaran"

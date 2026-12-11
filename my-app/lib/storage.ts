@@ -5,13 +5,22 @@ import path from "node:path";
 export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5 MB (D-05, Q-03)
 
 export type AllowedUploadType = {
-  ext: "pdf" | "jpg" | "png";
-  mime: "application/pdf" | "image/jpeg" | "image/png";
+  ext: "pdf" | "jpg" | "png" | "pptx" | "docx";
+  mime:
+    | "application/pdf"
+    | "image/jpeg"
+    | "image/png"
+    | "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+    | "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
 };
 
 const UPLOADS_ROOT = path.resolve(process.cwd(), "uploads");
 
-function detectFileTypeByMagicBytes(buffer: Buffer): AllowedUploadType | null {
+function detectFileTypeByMagicBytes(
+  buffer: Buffer,
+  fileName: string,
+  allowOfficeDocs: boolean,
+): AllowedUploadType | null {
   if (buffer.length >= 5) {
     // %PDF-
     if (
@@ -48,6 +57,30 @@ function detectFileTypeByMagicBytes(buffer: Buffer): AllowedUploadType | null {
     }
   }
 
+  if (allowOfficeDocs && buffer.length >= 4) {
+    // Office Open XML (PPTX / DOCX) ZIP magic signature: PK\x03\x04
+    const isZip =
+      buffer[0] === 0x50 &&
+      buffer[1] === 0x4b &&
+      buffer[2] === 0x03 &&
+      buffer[3] === 0x04;
+    if (isZip) {
+      const ext = path.extname(fileName).toLowerCase();
+      if (ext === ".pptx") {
+        return {
+          ext: "pptx",
+          mime: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+        };
+      }
+      if (ext === ".docx") {
+        return {
+          ext: "docx",
+          mime: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        };
+      }
+    }
+  }
+
   return null;
 }
 
@@ -56,6 +89,12 @@ export function mimeFromRelativePath(relativePath: string): string {
   if (ext === ".pdf") return "application/pdf";
   if (ext === ".png") return "image/png";
   if (ext === ".jpg" || ext === ".jpeg") return "image/jpeg";
+  if (ext === ".pptx") {
+    return "application/vnd.openxmlformats-officedocument.presentationml.presentation";
+  }
+  if (ext === ".docx") {
+    return "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+  }
   return "application/octet-stream";
 }
 
@@ -96,12 +135,19 @@ export async function saveUploadedFile(params: {
   }
 
   const buffer = Buffer.from(await file.arrayBuffer());
-  const detected = detectFileTypeByMagicBytes(buffer);
+  const allowOfficeDocs = category === "materi";
+  const detected = detectFileTypeByMagicBytes(
+    buffer,
+    file.name ?? "",
+    allowOfficeDocs,
+  );
 
   if (!detected) {
     return {
       ok: false,
-      error: "Format berkas harus berupa PDF, JPG, atau PNG yang valid.",
+      error: allowOfficeDocs
+        ? "Format berkas materi harus berupa PDF, PPTX, DOCX, JPG, atau PNG yang valid."
+        : "Format berkas harus berupa PDF, JPG, atau PNG yang valid.",
     };
   }
 
