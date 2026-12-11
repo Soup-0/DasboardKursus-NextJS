@@ -31,7 +31,7 @@ Modul = nama modul implementasi yang diusulkan. Test = ID test yang direncanakan
 | UC-18 | Buka Kelas dan Lihat Materi | Use Case `uc-n20` | DFD 9.3 | `project-defined` (D-17, D-20) | `materials` | TC-MAT-04 | Analyzed (D-13, D-17, D-20) |
 | UC-19 | Periksa Akses Materi | Use Case `uc-n21` | DFD 9.2 | `project-defined` (D-17) | `materials` | TC-MAT-05 | Analyzed |
 | UC-20 | Kelola Data Program Kursus | Use Case `uc-n22` | DFD 1.1 | AD1 `2:957` | `programs` | TC-PROG-01..02 | Tested (F2a + visual) |
-| UC-21 | Kelola Data Instruktur dan Akun | Use Case `uc-n23` | DFD 1.2, 8.4 (revisi D-19) | AD2 `2:1059` | `instructors`, `accounts` | TC-INST-01..03 | Analyzed (D-19, D-21) |
+| UC-21 | Kelola Data Instruktur dan Akun | Use Case `uc-n23` | DFD 1.2, 8.4 (revisi D-19) | AD2 `2:1059` | `instructors`, `accounts` | TC-INST-01..03 | Tested (F2b + visual) |
 | UC-22 | Kelola Data Kelas dan Jadwal | Use Case `uc-n24` | DFD 1.3 | AD3 `2:1165` | `classes` | TC-CLASS-03..04 | Tested (F2a + visual, D-09) |
 | UC-23 | Kelola Data Peserta | Use Case `uc-n25` | DFD 1.4 | AD4 `2:1279` | `participants` | TC-PART-01 | Analyzed (D-07) |
 | UC-24 | Daftarkan Peserta Manual | Use Case `uc-n26` | DFD 2.3 | AD5 `2:1375` | `registrations` | TC-REG-06 | Analyzed (D-10, D-11) |
@@ -60,19 +60,19 @@ Modul = nama modul implementasi yang diusulkan. Test = ID test yang direncanakan
 | DFD-5.0 | Pengolahan Nilai | daftar peserta, nilai akhir | hasil nilai, status kelulusan | D1, D2, D4, D5, D7, D8 | Analyzed |
 | DFD-6.0 | Penerbitan Sertifikat | permintaan, keputusan | sertifikat, status pengajuan | D1, D2, D5, D7, D8 | Analyzed |
 | DFD-7.0 | Laporan dan Dashboard | periode, permintaan dashboard | laporan, PDF/CSV, ringkasan | D1–D8 | Analyzed |
-| DFD-8.0 | Kelola Akun & Autentikasi | data akun, reset sandi via email | hasil login, profil, tautan reset email | D1, D3, D9 | Planned (D-19: pembaruan alur email reset pada F2b) |
+| DFD-8.0 | Kelola Akun & Autentikasi | data akun, reset sandi via email | hasil login, profil, tautan reset email | D1, D3, D9 (+ token reset) | Tested (F1 + F2b) |
 | DFD-9.0 | Kelola Materi Kelas | data pertemuan & materi, permintaan materi | daftar & isi materi | D4, D5, D10 | Analyzed (D-13) |
 
 ## 3. Matriks Entitas ERD
 
 | Req ID | Entitas | Modul | Status |
 |---|---|---|---|
-| ERD-01 | Akun | `accounts`, `auth` | Analyzed (D-06) |
+| ERD-01 | Akun | `accounts`, `auth` | Tested (F1/F2b, D-06) |
 | ERD-02 | Peserta | `participants` | Analyzed (D-07) |
 | ERD-03 | Pendaftaran | `registrations` | Analyzed (D-11) |
 | ERD-04 | Kelas | `classes` | Tested (F2a, D-09, D-10) |
 | ERD-05 | Program Kursus | `programs` | Tested (F2a) |
-| ERD-06 | Instruktur | `instructors` | Analyzed (D-07) |
+| ERD-06 | Instruktur | `instructors` | Tested (F2b, D-07) |
 | ERD-07 | Pembayaran | `payments` | Analyzed (D-18) |
 | ERD-08 | Nilai | `grades` | Analyzed (D-08) |
 | ERD-09 | Sertifikat | `certificates` | Analyzed (D-15) |
@@ -88,9 +88,9 @@ Modul = nama modul implementasi yang diusulkan. Test = ID test yang direncanakan
 | NF-03 | Database sesuai ERD, reproducible | AGENTS §4.3 | Tested (F1) |
 | NF-04 | Upload file aman (bukti, materi, sertifikat) | DFD 3.1, 9.1, D-05 | Planned |
 | NF-05 | PDF kartu/sertifikat/laporan (+ CSV laporan) | DFD 4.2, 6.3, 7.x, D-14..D-16, D-22..D-24 | Planned |
-| NF-06 | Tampilan sesuai Figma 1440×1024 & 1280×832 | Figma, D-17, D-20 | In Progress (F1 & F2a diverifikasi visual; layar tanpa frame `project-defined`) |
-| NF-07 | Responsif | MASTER §7.5, D-17 | In Progress (drawer mobile F1 & layout F2a `project-defined`) |
-| NF-08 | Validasi input & error handling | AGENTS §6 | In Progress (F1 auth/profil + F2a program/kelas) |
+| NF-06 | Tampilan sesuai Figma 1440×1024 & 1280×832 | Figma, D-17, D-20 | In Progress (F1, F2a, F2b diverifikasi visual; layar tanpa frame `project-defined`) |
+| NF-07 | Responsif | MASTER §7.5, D-17 | In Progress (drawer mobile F1 & layout F2 `project-defined`) |
+| NF-08 | Validasi input & error handling | AGENTS §6 | In Progress (F1 auth/profil + F2a program/kelas + F2b instruktur/reset) |
 | NF-09 | Seed data demo terpisah dari data nyata | MASTER §3.4, D-25 | Tested (F1) |
 | NF-10 | Build & lint lolos | AGENTS §6 | Tested (F1) |
 
@@ -98,12 +98,12 @@ Modul = nama modul implementasi yang diusulkan. Test = ID test yang direncanakan
 
 | Status | Jumlah |
 |---|---|
-| Analyzed | 49 |
+| Analyzed | 46 |
 | Waiting for Clarification | 0 |
-| Planned | 3 |
+| Planned | 2 |
 | In Progress | 3 |
 | Implemented | 0 |
-| Tested | 12 |
+| Tested | 16 |
 | Approved | 0 |
 | **Total** | **67** |
 

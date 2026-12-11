@@ -86,7 +86,7 @@ export function RegisterForm() {
           name="kataSandi"
           type="password"
           autoComplete="new-password"
-          placeholder="Minimal 8 karakter"
+          placeholder="Minimal 8 karakter (huruf & angka)"
           invalid={Boolean(state.fieldErrors?.kataSandi)}
           required
         />

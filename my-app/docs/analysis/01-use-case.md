@@ -1,7 +1,7 @@
 # Analisis Use Case
 
 Sumber: `docs/diagrams/DFD_Kelompok1_IMK_Revisi.drawio` — halaman **Usecase Diagram**.
-Status: **Analyzed**. Belum ada implementasi.
+Status: **Analyzed (direvisi 2026-12-11 sesuai D-19/D-21 untuk alur reset kata sandi via email).**
 
 ## 1. Batas Sistem
 
@@ -22,7 +22,7 @@ Kolom **Relasi** mengacu pada panah `«include»` / `«extend»` pada diagram.
 
 | ID | Use Case | Aktor | ID diagram | Relasi |
 |---|---|---|---|---|
-| UC-01 | Kelola Akun Saya (login, logout, dashboard, profil, ganti kata sandi) | Semua | `uc-n3` | — |
+| UC-01 | Kelola Akun Saya (login, logout, dashboard, profil, ganti & lupa kata sandi via email) | Semua | `uc-n3` | — |
 | UC-02 | Lihat Jadwal Mengajar | Instruktur | `uc-n4` | — |
 | UC-03 | Lihat Daftar Peserta Kelas | Instruktur | `uc-n5` | — |
 | UC-04 | Input Nilai Akhir | Instruktur | `uc-n6` | include → UC-05 |
@@ -42,7 +42,7 @@ Kolom **Relasi** mengacu pada panah `«include»` / `«extend»` pada diagram.
 | UC-18 | Buka Kelas dan Lihat Materi | Peserta | `uc-n20` | include → UC-19 |
 | UC-19 | Periksa Akses Materi | Peserta (via UC-18) | `uc-n21` | included by UC-18 |
 | UC-20 | Kelola Data Program Kursus | Admin | `uc-n22` | — |
-| UC-21 | Kelola Data Instruktur dan Akun | Admin | `uc-n23` | — |
+| UC-21 | Kelola Data Instruktur dan Akun (termasuk kirim tautan reset sandi via email) | Admin | `uc-n23` | — |
 | UC-22 | Kelola Data Kelas dan Jadwal | Admin | `uc-n24` | — |
 | UC-23 | Kelola Data Peserta | Admin | `uc-n25` | — |
 | UC-24 | Daftarkan Peserta Manual | Admin | `uc-n26` | — |
@@ -124,8 +124,8 @@ Aturan berikut **berasal dari alur DFD/use case**, bukan asumsi baru. Rinciannya
 6. Pengajuan sertifikat memerlukan **data kelulusan** dan **status pembayaran** (DFD 6.1).
 7. Sertifikat hanya dapat diunduh setelah **disetujui** (DFD 6.3).
 8. Materi hanya dapat diakses jika **status pendaftaran** valid (DFD 9.2).
-9. Login/logout, profil, dan ganti kata sandi berlaku untuk keempat peran (DFD 8.1–8.3).
-10. Admin dapat mereset kata sandi akun (DFD 8.4). Use case eksplisit tidak ada; kemungkinan tercakup UC-21.
+9. Login/logout, profil, ganti kata sandi, dan permintaan lupa kata sandi mandiri via email berlaku untuk keempat peran (DFD 8.1–8.4, D-19, D-21).
+10. Admin dapat memicu pengiriman tautan/token reset kata sandi ke email akun (DFD 8.4, tercakup dalam UC-21, D-19, D-21).
 
 ## 7. Temuan & Pertanyaan
 

@@ -66,7 +66,13 @@ export function LoginForm() {
           </Link>
         </p>
         <p className="text-[12px] text-[#4a6478]">
-          Lupa kata sandi? Hubungi Admin untuk pengiriman tautan reset.
+          Lupa kata sandi?{" "}
+          <Link
+            href="/lupa-sandi"
+            className="font-semibold text-[#26658c] hover:underline"
+          >
+            Atur ulang lewat email
+          </Link>
         </p>
       </div>
     </form>

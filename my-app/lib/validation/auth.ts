@@ -7,10 +7,13 @@ export const emailSchema = z
   .email("Format email tidak valid.")
   .transform((value) => value.toLowerCase());
 
+// Kebijakan sandi (D-21): minimal 8 karakter, wajib kombinasi huruf dan angka
 export const passwordSchema = z
   .string()
   .min(8, "Kata sandi minimal 8 karakter.")
-  .max(72, "Kata sandi maksimal 72 karakter.");
+  .max(72, "Kata sandi maksimal 72 karakter.")
+  .regex(/[A-Za-z]/, "Kata sandi harus mengandung minimal satu huruf.")
+  .regex(/\d/, "Kata sandi harus mengandung minimal satu angka.");
 
 export const loginSchema = z.object({
   email: emailSchema,
@@ -56,9 +59,26 @@ export const gantiKataSandiSchema = z
     path: ["konfirmasiKataSandi"],
   });
 
+export const lupaKataSandiSchema = z.object({
+  email: emailSchema,
+});
+
+export const resetKataSandiSchema = z
+  .object({
+    token: z.string().trim().min(32, "Tautan reset tidak valid."),
+    kataSandiBaru: passwordSchema,
+    konfirmasiKataSandi: z.string().min(1, "Konfirmasi kata sandi wajib diisi."),
+  })
+  .refine((data) => data.kataSandiBaru === data.konfirmasiKataSandi, {
+    message: "Konfirmasi kata sandi tidak cocok.",
+    path: ["konfirmasiKataSandi"],
+  });
+
 export type LoginInput = z.infer<typeof loginSchema>;
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type GantiKataSandiInput = z.infer<typeof gantiKataSandiSchema>;
+export type LupaKataSandiInput = z.infer<typeof lupaKataSandiSchema>;
+export type ResetKataSandiInput = z.infer<typeof resetKataSandiSchema>;
 
 export type AuthState = {
   error?: string;

@@ -2,7 +2,7 @@
 
 Sumber: halaman DFD pada `docs/diagrams/DFD_Kelompok1_IMK_Revisi.drawio`:
 `Diagram Konteks`, `DFD Level 0`, dan `DFD Level 1 - Proses 1.0` s.d. `9.0`.
-Status: **Analyzed**.
+Status: **Analyzed (direvisi 2026-12-11 sesuai D-19/D-21 untuk alur reset kata sandi via email pada Diagram Konteks, Level 0, dan Proses 8.4).**
 
 ## 1. Diagram Konteks
 
@@ -10,10 +10,10 @@ Sistem tunggal: **0 Sistem Informasi Kursus**.
 
 | Entitas | Aliran masuk ke sistem | Aliran keluar dari sistem |
 |---|---|---|
-| Admin | data program kursus, data instruktur, data kelas, data perubahan peserta, data pendaftaran manual, hasil verifikasi transfer, data pembayaran tunai, permintaan pengajuan manual, data akun, data reset kata sandi | daftar data master, daftar pendaftaran masuk, daftar transfer menunggu verifikasi, status persetujuan sertifikat, daftar pengajuan sertifikat, hasil login & data profil |
-| Peserta | data registrasi, data akun, pilihan kelas, bukti transfer, permintaan kartu peserta, permintaan sertifikat, permintaan unduh sertifikat, permintaan materi kelas | konfirmasi registrasi, info kelas tersedia, info tagihan, status pembayaran, kartu peserta, hasil nilai, sertifikat, materi kelas, daftar pendaftaran saya, riwayat pembayaran, status pengajuan sertifikat, info status pendaftaran, hasil login & data profil |
-| Instruktur | permintaan daftar peserta, nilai akhir peserta, data materi kelas, data akun | akun instruktur, jadwal mengajar, daftar peserta kelas, daftar materi kelas, status kelulusan, hasil login & data profil |
-| Pimpinan | keputusan persetujuan sertifikat, periode laporan, permintaan dashboard, data akun | daftar pengajuan sertifikat, laporan, laporan siap cetak/PDF, ringkasan dashboard, hasil login & data profil |
+| Admin | data program kursus, data instruktur, data kelas, data perubahan peserta, data pendaftaran manual, hasil verifikasi transfer, data pembayaran tunai, permintaan pengajuan manual, data akun, permintaan reset kata sandi | daftar data master, daftar pendaftaran masuk, daftar transfer menunggu verifikasi, status persetujuan sertifikat, daftar pengajuan sertifikat, hasil login & data profil, status & tautan reset kata sandi (email) |
+| Peserta | data registrasi, data akun, permintaan reset kata sandi, pilihan kelas, bukti transfer, permintaan kartu peserta, permintaan sertifikat, permintaan unduh sertifikat, permintaan materi kelas | konfirmasi registrasi, info kelas tersedia, info tagihan, status pembayaran, kartu peserta, hasil nilai, sertifikat, materi kelas, daftar pendaftaran saya, riwayat pembayaran, status pengajuan sertifikat, info status pendaftaran, hasil login & data profil, tautan reset kata sandi (email) |
+| Instruktur | permintaan daftar peserta, nilai akhir peserta, data materi kelas, data akun, permintaan reset kata sandi | akun instruktur, jadwal mengajar, daftar peserta kelas, daftar materi kelas, status kelulusan, hasil login & data profil, tautan reset kata sandi (email) |
+| Pimpinan | keputusan persetujuan sertifikat, periode laporan, permintaan dashboard, data akun, permintaan reset kata sandi | daftar pengajuan sertifikat, laporan, laporan siap cetak/PDF, ringkasan dashboard, hasil login & data profil, tautan reset kata sandi (email) |
 
 ## 2. Data Store
 
@@ -43,7 +43,7 @@ Sistem tunggal: **0 Sistem Informasi Kursus**.
 | 5.0 | Pengolahan Nilai | permintaan daftar peserta, nilai akhir (Instruktur) | daftar peserta kelas, status kelulusan, hasil nilai (Peserta) | D1, D2, D4, D5, D7, D8 |
 | 6.0 | Penerbitan Sertifikat | permintaan sertifikat/unduh (Peserta); pengajuan manual (Admin); keputusan (Pimpinan) | sertifikat, status pengajuan, daftar pengajuan | D1, D2, D5, D7, D8 |
 | 7.0 | Pembuatan Laporan dan Dashboard | periode laporan, permintaan dashboard (Pimpinan) | laporan, laporan siap cetak/PDF, ringkasan dashboard | D1–D8 |
-| 8.0 | Kelola Akun dan Autentikasi | data akun, reset kata sandi | hasil login & data profil | D1, D3, D9 |
+| 8.0 | Kelola Akun dan Autentikasi | data akun, permintaan reset kata sandi (Admin & lupa sandi mandiri) | hasil login & data profil, status & tautan reset kata sandi (email) | D1, D3, D9 (+ token reset) |
 | 9.0 | Kelola Materi Kelas | data materi (Instruktur); permintaan materi (Peserta) | daftar materi, materi kelas | D4, D5, D10 |
 
 ## 4. DFD Level 1
@@ -149,10 +149,13 @@ Sub-proses: `7.1 Laporan Peserta`, `7.2 Laporan Kelas dan Jadwal`, `7.3 Laporan 
 
 ### 4.8 Proses 8.0 — Kelola Akun dan Autentikasi
 
-Sub-proses: `8.1 Login dan Logout`, `8.2 Kelola Profil`, `8.3 Ganti Kata Sandi`, `8.4 Reset Kata Sandi`.
+Sub-proses: `8.1 Login dan Logout`, `8.2 Kelola Profil`, `8.3 Ganti Kata Sandi`, `8.4 Reset Kata Sandi (via Email)`.
 
 - 8.1–8.3 melayani Admin, Peserta, Instruktur, Pimpinan.
-- 8.4 hanya Admin; menulis ke D9.
+- 8.4 (direvisi sesuai D-19 & D-21):
+  - Admin dapat memicu pengiriman tautan/token reset kata sandi untuk akun pengguna.
+  - Seluruh peran (Admin, Peserta, Instruktur, Pimpinan) dapat mengajukan permintaan lupa kata sandi mandiri (`/lupa-sandi`) dan menetapkan kata sandi baru lewat tautan token sekali pakai (`/reset-sandi`).
+  - Proses 8.4 membaca/menulis `D9 Akun` (dan tabel teknis `password_reset_token`) serta mengirim tautan bertoken ke entitas eksternal **Layanan Email** (mode dev: outbox/console, produksi: SMTP/Resend).
 - 8.1 membaca D9, D1, D3.
 
 ### 4.9 Proses 9.0 — Kelola Materi Kelas
@@ -191,4 +194,4 @@ Sub-proses: `9.1 Kelola Pertemuan dan Materi`, `9.2 Periksa Akses Materi`, `9.3 
 | Tidak ada proses/atribut untuk nomor sertifikat, template, atau penandatangan | Perlu keputusan format sertifikat | Q-12 |
 | Tidak ada aliran untuk unggah ulang bukti transfer yang ditolak | Use case UC-12 menyiratkan alur; DFD 3.1 menerima bukti | Q-17 |
 | DFD tidak menyebut batas kuota kelas saat pendaftaran | `Kelas.kuota` ada di ERD; perlu aturan validasi | Q-10 |
-| Tidak ada aliran notifikasi/email | Tidak diimplementasikan tanpa persetujuan | — |
+| Aliran email reset kata sandi (revisi D-19 & D-21) | Sudah ditambahkan pada Diagram Konteks, Level 0, Proses 8.4 (`Layanan Email`), dan Use Case | D-19, D-21 |

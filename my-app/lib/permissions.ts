@@ -32,7 +32,7 @@ export const NAV_ITEMS: Record<Peran, NavItem[]> = {
   ADMIN: [
     { label: "Dashboard", href: "/admin", ready: true, section: "ADMIN" },
     { label: "Program Kursus", href: "/admin/program", ready: true },
-    { label: "Instruktur", href: "/admin/instruktur", ready: false },
+    { label: "Instruktur", href: "/admin/instruktur", ready: true },
     { label: "Kelas & Jadwal", href: "/admin/kelas", ready: true },
     { label: "Peserta", href: "/admin/peserta", ready: false },
     { label: "Pendaftaran Masuk", href: "/admin/pendaftaran", ready: false },
@@ -105,6 +105,7 @@ export const NAV_ITEMS: Record<Peran, NavItem[]> = {
 const ROUTE_TITLE_OVERRIDES: Record<string, string> = {
   "/profil": "Profil Saya",
   "/admin/program": "Data Program Kursus",
+  "/admin/instruktur": "Data Instruktur dan Akun",
   "/admin/kelas": "Data Kelas dan Jadwal",
   "/instruktur/kelas": "Kelas Saya",
 };

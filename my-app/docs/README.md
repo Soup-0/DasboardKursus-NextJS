@@ -1,10 +1,6 @@
 # Dokumentasi Proyek — Course Center Management System
 
-Status: **Phase 5 — F1 fondasi selesai dan teruji end-to-end.** Analisis dan
-rencana teknis selesai; keputusan P0 dan Q-05..Q-10 sudah disetujui. Database
-PostgreSQL lokal sudah terpasang, skema dan seed diterapkan, serta alur
-login/registrasi/profil/ganti sandi sudah diuji. Verifikasi visual Figma masih
-tertunda (lihat `implementation/f1-foundation.md`).
+Status: **Phase 5 — F1 (fondasi + koreksi desain), F2a (Program & Kelas), dan F2b (Instruktur & Reset Sandi via Email) selesai, teruji end-to-end, dan terverifikasi visual terhadap Figma.** Seluruh keputusan P0 dan P1 sudah disetujui (D-01 s.d. D-25). Modul F3–F10 belum dimulai.
 
 ## Sumber Kebenaran
 
@@ -27,7 +23,9 @@ tertunda (lihat `implementation/f1-foundation.md`).
 | `traceability/requirements-matrix.md` | Matriks requirement → diagram → desain → modul → test |
 | `decisions/open-questions.md` | Gap, konflik, dan keputusan yang menunggu pemilik proyek |
 | `architecture/technical-plan.md` | Usulan arsitektur, stack, skema DB, auth, testing |
-| `implementation/f1-foundation.md` | Status implementasi fondasi, hasil verifikasi, hal yang belum diuji |
+| `implementation/f1-foundation.md` | Status implementasi fondasi, koreksi desain, dan bukti verifikasi visual |
+| `implementation/f2a-master-program-kelas.md` | Implementasi & hasil uji Program Kursus, Kelas & Jadwal, Kelas Saya |
+| `implementation/f2b-instruktur-reset-sandi.md` | Implementasi & hasil uji Instruktur, kebijakan sandi, dan reset via email |
 | `implementation/database-setup.md` | Panduan pemula membuat database + user aplikasi dan menguji koneksi |
 
 ## Aturan Status
@@ -52,16 +50,14 @@ tertunda (lihat `implementation/f1-foundation.md`).
 | Entitas ERD | 11 |
 | Class diagram | 13 |
 | Frame Figma utama | 27 (Low-fi) + 7 (IMK) |
-| Requirement `Analyzed` | 34 |
-| Requirement `Waiting for Clarification` | 25 |
-| Requirement `Planned` | 1 |
-| Requirement `In Progress` | 1 |
-| Requirement `Tested` | 6 |
+| Requirement `Analyzed` | 46 |
+| Requirement `Waiting for Clarification` | 0 |
+| Requirement `Planned` | 2 |
+| Requirement `In Progress` | 3 |
+| Requirement `Tested` | 16 |
 
 ## Catatan
 
-- Diagram asli **tidak diubah**.
-- Nama file dan isi diagram dipertahankan.
-- Figma MCP terkena limit paket Starter; Figma REST API dipakai sebagai fallback.
-- Inventaris Figma baru struktur (depth 3); detail teks/gaya tertunda karena rate limit.
+- Diagram `.drawio` telah direvisi atas izin pemilik (D-19, D-21) khusus untuk alur email reset kata sandi (Diagram Konteks, DFD Level 0, DFD 8.4, Use Case). Entitas ERD & peran tetap dijaga sesuai keputusan pemilik.
+- Figma MCP aktif (paket Starter/View) dan dipakai terarah per fase. Layar tanpa frame Figma dicatat sebagai `project-defined` (D-17).
 - Semua keputusan yang mengubah fungsi, data, atau desain harus disetujui pemilik proyek.

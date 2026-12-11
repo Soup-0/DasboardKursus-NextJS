@@ -43,3 +43,6 @@ next-env.d.ts
 
 # unggahan lokal (di luar public)
 /uploads/
+
+# outbox email pengembangan lokal (berisi tautan reset sementara)
+/outbox/
