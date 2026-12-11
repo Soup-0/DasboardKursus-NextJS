@@ -12,7 +12,7 @@ Modul = nama modul implementasi yang diusulkan. Test = ID test yang direncanakan
 | Req ID | Requirement | Sumber | Diagram | Figma | Modul | Test | Status |
 |---|---|---|---|---|---|---|---|
 | UC-01 | Kelola Akun Saya (login, logout, dashboard, profil, ganti sandi) | Use Case `uc-n3` | DFD 8.1–8.3 | A1 `2:4`, AD0 `2:855`, AD9 `6:149`, IN0 `2:1773`, PM0 `2:2216`, IMK `2:3090` | `auth`, `profile` | TC-AUTH-01..06 | Tested (F1 + visual) |
-| UC-02 | Lihat Jadwal Mengajar | Use Case `uc-n4` | DFD 1.3 | IN1 `2:1835` | `classes` | TC-CLASS-01 | Analyzed |
+| UC-02 | Lihat Jadwal Mengajar | Use Case `uc-n4` | DFD 1.3 | IN1 `2:1835` | `classes` | TC-CLASS-01 | Tested (F2a + visual) |
 | UC-03 | Lihat Daftar Peserta Kelas | Use Case `uc-n5` | DFD 5.1 | IN2 `2:1905` | `grades` | TC-GRADE-01 | Analyzed |
 | UC-04 | Input Nilai Akhir | Use Case `uc-n6` | DFD 5.2 | IN4 `2:2070` | `grades` | TC-GRADE-02 | Analyzed |
 | UC-05 | Tentukan Kelulusan | Use Case `uc-n7` | DFD 5.3 | IN4 `2:2070` | `grades` | TC-GRADE-03 | Analyzed (D-08) |
@@ -30,9 +30,9 @@ Modul = nama modul implementasi yang diusulkan. Test = ID test yang direncanakan
 | UC-17 | Lihat Hasil Nilai | Use Case `uc-n19` | DFD 5.3 | `project-defined` (D-17) | `grades` | TC-GRADE-04 | Analyzed (D-17) |
 | UC-18 | Buka Kelas dan Lihat Materi | Use Case `uc-n20` | DFD 9.3 | `project-defined` (D-17, D-20) | `materials` | TC-MAT-04 | Analyzed (D-13, D-17, D-20) |
 | UC-19 | Periksa Akses Materi | Use Case `uc-n21` | DFD 9.2 | `project-defined` (D-17) | `materials` | TC-MAT-05 | Analyzed |
-| UC-20 | Kelola Data Program Kursus | Use Case `uc-n22` | DFD 1.1 | AD1 `2:957` | `programs` | TC-PROG-01..02 | Analyzed |
+| UC-20 | Kelola Data Program Kursus | Use Case `uc-n22` | DFD 1.1 | AD1 `2:957` | `programs` | TC-PROG-01..02 | Tested (F2a + visual) |
 | UC-21 | Kelola Data Instruktur dan Akun | Use Case `uc-n23` | DFD 1.2, 8.4 (revisi D-19) | AD2 `2:1059` | `instructors`, `accounts` | TC-INST-01..03 | Analyzed (D-19, D-21) |
-| UC-22 | Kelola Data Kelas dan Jadwal | Use Case `uc-n24` | DFD 1.3 | AD3 `2:1165` | `classes` | TC-CLASS-03..04 | Analyzed (D-09) |
+| UC-22 | Kelola Data Kelas dan Jadwal | Use Case `uc-n24` | DFD 1.3 | AD3 `2:1165` | `classes` | TC-CLASS-03..04 | Tested (F2a + visual, D-09) |
 | UC-23 | Kelola Data Peserta | Use Case `uc-n25` | DFD 1.4 | AD4 `2:1279` | `participants` | TC-PART-01 | Analyzed (D-07) |
 | UC-24 | Daftarkan Peserta Manual | Use Case `uc-n26` | DFD 2.3 | AD5 `2:1375` | `registrations` | TC-REG-06 | Analyzed (D-10, D-11) |
 | UC-25 | Verifikasi Transfer | Use Case `uc-n27` | DFD 3.2 | AD6 `2:1485` | `payments` | TC-PAY-04 | Analyzed |
@@ -70,8 +70,8 @@ Modul = nama modul implementasi yang diusulkan. Test = ID test yang direncanakan
 | ERD-01 | Akun | `accounts`, `auth` | Analyzed (D-06) |
 | ERD-02 | Peserta | `participants` | Analyzed (D-07) |
 | ERD-03 | Pendaftaran | `registrations` | Analyzed (D-11) |
-| ERD-04 | Kelas | `classes` | Analyzed (D-09, D-10) |
-| ERD-05 | Program Kursus | `programs` | Analyzed |
+| ERD-04 | Kelas | `classes` | Tested (F2a, D-09, D-10) |
+| ERD-05 | Program Kursus | `programs` | Tested (F2a) |
 | ERD-06 | Instruktur | `instructors` | Analyzed (D-07) |
 | ERD-07 | Pembayaran | `payments` | Analyzed (D-18) |
 | ERD-08 | Nilai | `grades` | Analyzed (D-08) |
@@ -88,9 +88,9 @@ Modul = nama modul implementasi yang diusulkan. Test = ID test yang direncanakan
 | NF-03 | Database sesuai ERD, reproducible | AGENTS §4.3 | Tested (F1) |
 | NF-04 | Upload file aman (bukti, materi, sertifikat) | DFD 3.1, 9.1, D-05 | Planned |
 | NF-05 | PDF kartu/sertifikat/laporan (+ CSV laporan) | DFD 4.2, 6.3, 7.x, D-14..D-16, D-22..D-24 | Planned |
-| NF-06 | Tampilan sesuai Figma 1440×1024 & 1280×832 | Figma, D-17, D-20 | In Progress (F1 diverifikasi visual; layar tanpa frame `project-defined`) |
-| NF-07 | Responsif | MASTER §7.5, D-17 | In Progress (drawer mobile F1 terverifikasi `project-defined`) |
-| NF-08 | Validasi input & error handling | AGENTS §6 | In Progress (F1 auth & profil forms) |
+| NF-06 | Tampilan sesuai Figma 1440×1024 & 1280×832 | Figma, D-17, D-20 | In Progress (F1 & F2a diverifikasi visual; layar tanpa frame `project-defined`) |
+| NF-07 | Responsif | MASTER §7.5, D-17 | In Progress (drawer mobile F1 & layout F2a `project-defined`) |
+| NF-08 | Validasi input & error handling | AGENTS §6 | In Progress (F1 auth/profil + F2a program/kelas) |
 | NF-09 | Seed data demo terpisah dari data nyata | MASTER §3.4, D-25 | Tested (F1) |
 | NF-10 | Build & lint lolos | AGENTS §6 | Tested (F1) |
 
@@ -98,12 +98,12 @@ Modul = nama modul implementasi yang diusulkan. Test = ID test yang direncanakan
 
 | Status | Jumlah |
 |---|---|
-| Analyzed | 54 |
+| Analyzed | 49 |
 | Waiting for Clarification | 0 |
 | Planned | 3 |
 | In Progress | 3 |
 | Implemented | 0 |
-| Tested | 7 |
+| Tested | 12 |
 | Approved | 0 |
 | **Total** | **67** |
 

@@ -31,9 +31,9 @@ export type NavItem = {
 export const NAV_ITEMS: Record<Peran, NavItem[]> = {
   ADMIN: [
     { label: "Dashboard", href: "/admin", ready: true, section: "ADMIN" },
-    { label: "Program Kursus", href: "/admin/program", ready: false },
+    { label: "Program Kursus", href: "/admin/program", ready: true },
     { label: "Instruktur", href: "/admin/instruktur", ready: false },
-    { label: "Kelas & Jadwal", href: "/admin/kelas", ready: false },
+    { label: "Kelas & Jadwal", href: "/admin/kelas", ready: true },
     { label: "Peserta", href: "/admin/peserta", ready: false },
     { label: "Pendaftaran Masuk", href: "/admin/pendaftaran", ready: false },
     {
@@ -64,7 +64,7 @@ export const NAV_ITEMS: Record<Peran, NavItem[]> = {
       ready: true,
       section: "INSTRUKTUR",
     },
-    { label: "Kelas Saya", href: "/instruktur/kelas", ready: false },
+    { label: "Kelas Saya", href: "/instruktur/kelas", ready: true },
   ],
   PIMPINAN: [
     { label: "Dashboard", href: "/pimpinan", ready: true, section: "PIMPINAN" },
@@ -102,8 +102,20 @@ export const NAV_ITEMS: Record<Peran, NavItem[]> = {
   ],
 };
 
+const ROUTE_TITLE_OVERRIDES: Record<string, string> = {
+  "/profil": "Profil Saya",
+  "/admin/program": "Data Program Kursus",
+  "/admin/kelas": "Data Kelas dan Jadwal",
+  "/instruktur/kelas": "Kelas Saya",
+};
+
 export function getPageTitle(peran: Peran, pathname: string): string {
-  if (pathname === "/profil" || pathname.startsWith("/profil/")) {
+  const exactOverride = ROUTE_TITLE_OVERRIDES[pathname];
+  if (exactOverride) {
+    return exactOverride;
+  }
+
+  if (pathname.startsWith("/profil/")) {
     return "Profil Saya";
   }
 
