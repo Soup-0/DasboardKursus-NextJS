@@ -76,14 +76,22 @@ export default async function PesertaPendaftaranPage({
             </td>
             <td className="px-4 py-3">
               {item.status.aksiKind === "buka" ? (
-                <button
-                  type="button"
-                  disabled
-                  title="Materi kelas akan tersedia pada fase F7"
-                  className="inline-flex cursor-not-allowed items-center rounded-[6px] border border-[#26658c] bg-white px-3 py-1.5 text-[12px] font-semibold text-[#26658c] opacity-60"
-                >
-                  Buka Kelas
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Link
+                    href="/peserta/kartu"
+                    className="inline-flex items-center rounded-[6px] bg-[#26658c] px-3 py-1.5 text-[12px] font-semibold text-white transition-colors hover:bg-[#023859]"
+                  >
+                    Kartu Peserta
+                  </Link>
+                  <button
+                    type="button"
+                    disabled
+                    title="Materi kelas akan tersedia pada fase F7"
+                    className="inline-flex cursor-not-allowed items-center rounded-[6px] border border-[#26658c] bg-white px-3 py-1.5 text-[12px] font-semibold text-[#26658c] opacity-60"
+                  >
+                    Buka Kelas
+                  </button>
+                </div>
               ) : item.status.aksiKind === "lihat" ? (
                 <Link
                   href="/peserta/pembayaran"

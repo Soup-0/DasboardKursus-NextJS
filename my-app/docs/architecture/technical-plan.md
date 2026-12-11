@@ -1,6 +1,6 @@
 # Rencana Teknis
 
-Status: **F1, F2 (F2a/F2b), F3, dan F4 selesai (teruji E2E & terverifikasi visual Figma); siap masuk F5 (Kartu Peserta CR80).**
+Status: **F1, F2 (F2a/F2b), F3, F4, dan F5 selesai (teruji E2E & terverifikasi visual); siap masuk F6 (Nilai & Kelulusan).**
 Keputusan yang berlaku: **D-01 s.d. D-25** (lihat `docs/decisions/open-questions.md`).
 
 ## 1. Stack yang Sudah Ada
@@ -174,8 +174,8 @@ Catatan token reset sandi (F2b / D-19): penyimpanan token reset (hash token + ka
 | **F2b** | Instruktur & Akun + Reset Sandi via Email (+ revisi `.drawio`/DFD/UC) | UC-21, DFD 8.4 | **Selesai (E2E + visual Figma)** |
 | **F3** | Data Peserta + Pendaftaran peserta & manual | UC-08–UC-10, UC-23, UC-24 | **Selesai (E2E + visual Figma)** |
 | **F4** | Pembayaran & verifikasi (+ unggah ulang record baru D-18) | UC-11–UC-13, UC-25–UC-28 | **Selesai (E2E + visual Figma)** |
-| **F5** | Kartu peserta (CR80, D-14, D-22) | UC-14, UC-15 | **Berikutnya** (siap dimulai) |
-| **F6** | Nilai & kelulusan | UC-03–UC-05, UC-17 | Setelah F3 |
+| **F5** | Kartu peserta (CR80, D-14, D-22) | UC-14, UC-15 | **Selesai (E2E + PDF CR80 + visual)** |
+| **F6** | Nilai & kelulusan | UC-03–UC-05, UC-17 | **Berikutnya** (siap dimulai) |
 | **F7** | Pertemuan & materi (D-13, akses via detail kelas D-20) | UC-06, UC-18, UC-19 | Setelah F2 & F3 |
 | **F8** | Sertifikat (tanpa QR, D-15) | UC-16, UC-29–UC-31 | Setelah F6 + konfirmasi detail Q-12 |
 | **F9** | Laporan (PDF + CSV, D-16) & penyempurnaan grafik dashboard | UC-32–UC-37, dashboard | Setelah F4–F8 + konfirmasi detail Q-13 |

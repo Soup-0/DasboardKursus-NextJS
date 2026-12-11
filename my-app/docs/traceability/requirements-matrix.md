@@ -24,8 +24,8 @@ Modul = nama modul implementasi yang diusulkan. Test = ID test yang direncanakan
 | UC-11 | Kirim Bukti Transfer | Use Case `uc-n13` | DFD 3.1 | `project-defined` (D-17) | `payments` | TC-PAY-01 | Tested (F4, project-defined D-17) |
 | UC-12 | Unggah Ulang Bukti Transfer | Use Case `uc-n14` | DFD 3.1 | `project-defined` (D-17) | `payments` | TC-PAY-02 | Tested (F4, project-defined D-17, D-18) |
 | UC-13 | Lihat Status Pembayaran | Use Case `uc-n15` | DFD 3.4 | `project-defined` (D-17) | `payments` | TC-PAY-03 | Tested (F4, project-defined D-17) |
-| UC-14 | Cetak Kartu Peserta | Use Case `uc-n16` | DFD 4.1–4.2 | `project-defined` (D-17) | `cards` | TC-CARD-01 | Analyzed (D-14, D-22) |
-| UC-15 | Periksa Status Pendaftaran | Use Case `uc-n17` | DFD 4.1 | `project-defined` (D-17) | `cards` | TC-CARD-02 | Analyzed |
+| UC-14 | Cetak Kartu Peserta | Use Case `uc-n16` | DFD 4.1–4.2 | `project-defined` (D-17) | `cards` | TC-CARD-01 | Tested (F5, CR80 PDF, D-14, D-22) |
+| UC-15 | Periksa Status Pendaftaran | Use Case `uc-n17` | DFD 4.1 | `project-defined` (D-17) | `cards` | TC-CARD-02 | Tested (F5, D-17) |
 | UC-16 | Minta dan Unduh Sertifikat | Use Case `uc-n18` | DFD 6.1, 6.3 | `project-defined` (D-17) | `certificates` | TC-CERT-01..02 | Analyzed (D-15, D-23) |
 | UC-17 | Lihat Hasil Nilai | Use Case `uc-n19` | DFD 5.3 | `project-defined` (D-17) | `grades` | TC-GRADE-04 | Analyzed (D-17) |
 | UC-18 | Buka Kelas dan Lihat Materi | Use Case `uc-n20` | DFD 9.3 | `project-defined` (D-17, D-20) | `materials` | TC-MAT-04 | Analyzed (D-13, D-17, D-20) |
@@ -56,7 +56,7 @@ Modul = nama modul implementasi yang diusulkan. Test = ID test yang direncanakan
 | DFD-1.0 | Kelola Data Master | program, instruktur, kelas, peserta | daftar data master | D1–D4, D9 | Tested (F2 + F3) |
 | DFD-2.0 | Pendaftaran Peserta | registrasi, pilihan kelas, pendaftaran manual | konfirmasi, info kelas, tagihan, daftar pendaftaran | D1, D2, D4, D5, D9 | Tested (F1 + F3) |
 | DFD-3.0 | Pembayaran | bukti transfer, verifikasi, tunai | status & riwayat pembayaran | D5, D6 | Tested (F4) |
-| DFD-4.0 | Pembuatan Kartu Peserta | permintaan kartu | kartu, status pendaftaran | D1, D2, D4, D5 | Analyzed |
+| DFD-4.0 | Pembuatan Kartu Peserta | permintaan kartu | kartu, status pendaftaran | D1, D2, D4, D5 | Tested (F5) |
 | DFD-5.0 | Pengolahan Nilai | daftar peserta, nilai akhir | hasil nilai, status kelulusan | D1, D2, D4, D5, D7, D8 | Analyzed |
 | DFD-6.0 | Penerbitan Sertifikat | permintaan, keputusan | sertifikat, status pengajuan | D1, D2, D5, D7, D8 | Analyzed |
 | DFD-7.0 | Laporan dan Dashboard | periode, permintaan dashboard | laporan, PDF/CSV, ringkasan | D1–D8 | Analyzed |
@@ -87,10 +87,10 @@ Modul = nama modul implementasi yang diusulkan. Test = ID test yang direncanakan
 | NF-02 | Otorisasi server-side per peran | Use Case, AGENTS §8 | Tested (F1) |
 | NF-03 | Database sesuai ERD, reproducible | AGENTS §4.3 | Tested (F1) |
 | NF-04 | Upload file aman (bukti, materi, sertifikat) | DFD 3.1, 9.1, D-05 | In Progress (F4 bukti transfer & anti-IDOR teruji; materi menyusul F7) |
-| NF-05 | PDF kartu/sertifikat/laporan (+ CSV laporan) | DFD 4.2, 6.3, 7.x, D-14..D-16, D-22..D-24 | Planned |
-| NF-06 | Tampilan sesuai Figma 1440×1024 & 1280×832 | Figma, D-17, D-20 | In Progress (F1–F4 diverifikasi visual; layar tanpa frame `project-defined`) |
-| NF-07 | Responsif | MASTER §7.5, D-17 | In Progress (drawer mobile F1 & layout F2–F4 `project-defined`) |
-| NF-08 | Validasi input & error handling | AGENTS §6 | In Progress (F1–F4 forms, upload magic-byte & transaksi) |
+| NF-05 | PDF kartu/sertifikat/laporan (+ CSV laporan) | DFD 4.2, 6.3, 7.x, D-14..D-16, D-22..D-24 | In Progress (F5 PDF kartu CR80 teruji; sertifikat F8 & laporan F9 menyusul) |
+| NF-06 | Tampilan sesuai Figma 1440×1024 & 1280×832 | Figma, D-17, D-20 | In Progress (F1–F5 diverifikasi visual; layar tanpa frame `project-defined`) |
+| NF-07 | Responsif | MASTER §7.5, D-17 | In Progress (drawer mobile F1 & layout F2–F5 `project-defined`) |
+| NF-08 | Validasi input & error handling | AGENTS §6 | In Progress (F1–F5 forms, upload magic-byte, transaksi & syarat cetak) |
 | NF-09 | Seed data demo terpisah dari data nyata | MASTER §3.4, D-25 | Tested (F1) |
 | NF-10 | Build & lint lolos | AGENTS §6 | Tested (F1) |
 
@@ -98,12 +98,12 @@ Modul = nama modul implementasi yang diusulkan. Test = ID test yang direncanakan
 
 | Status | Jumlah |
 |---|---|
-| Analyzed | 28 |
+| Analyzed | 25 |
 | Waiting for Clarification | 0 |
-| Planned | 1 |
-| In Progress | 4 |
+| Planned | 0 |
+| In Progress | 5 |
 | Implemented | 0 |
-| Tested | 34 |
+| Tested | 37 |
 | Approved | 0 |
 | **Total** | **67** |
 

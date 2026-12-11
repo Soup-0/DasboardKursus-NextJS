@@ -49,6 +49,27 @@ export default async function PesertaPage() {
               </Link>
             </div>
           </>
+        ) : data.kelasAktif > 0 ? (
+          <div className="space-y-3">
+            <p className="text-[13px] text-[#4a6478]">
+              Anda memiliki {data.kelasAktif} kelas aktif. Anda dapat mencetak
+              kartu peserta atau melihat detail pendaftaran Anda.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                href="/peserta/kartu"
+                className="inline-flex items-center rounded-[6px] bg-[#26658c] px-3 py-1.5 text-[12px] font-semibold text-white transition-colors hover:bg-[#023859]"
+              >
+                Buka Kartu Peserta
+              </Link>
+              <Link
+                href="/peserta/kelas"
+                className="inline-flex items-center rounded-[6px] border border-[#26658c] bg-white px-3 py-1.5 text-[12px] font-semibold text-[#26658c] transition-colors hover:bg-[#f3f9fb]"
+              >
+                Lihat Kelas Tersedia
+              </Link>
+            </div>
+          </div>
         ) : (
           <div className="space-y-3">
             <p className="text-[13px] text-[#4a6478]">
