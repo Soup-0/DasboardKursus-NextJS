@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { DataTable } from "@/components/ui/data-table";
 import { StatCard } from "@/components/ui/stat-card";
 import { getPimpinanDashboardData } from "@/lib/dashboard";
@@ -23,14 +24,12 @@ export default async function PimpinanPage() {
           label="Pengajuan Sertifikat Menunggu"
           value={data.pengajuanMenungguCount}
           action={
-            <button
-              type="button"
-              disabled
-              title="Persetujuan sertifikat akan tersedia pada fase F8"
-              className="inline-flex cursor-not-allowed items-center rounded-[6px] bg-[#26658c] px-3 py-1.5 text-[12px] font-semibold text-white opacity-60"
+            <Link
+              href="/pimpinan/sertifikat"
+              className="inline-flex items-center rounded-[6px] bg-[#26658c] px-3 py-1.5 text-[12px] font-semibold text-white transition-colors hover:bg-[#023859]"
             >
               Tinjau Sekarang
-            </button>
+            </Link>
           }
         />
         <StatCard compact label="Peserta Aktif" value={data.pesertaAktif} />
@@ -94,18 +93,16 @@ export default async function PimpinanPage() {
                 {formatTanggalSingkat(item.tanggalPengajuan)}
               </td>
               <td className="px-4 py-3">
-                <button
-                  type="button"
-                  disabled
-                  title="Persetujuan sertifikat akan tersedia pada fase F8"
+                <Link
+                  href="/pimpinan/sertifikat"
                   className={
                     index === 0
-                      ? "inline-flex cursor-not-allowed items-center rounded-[6px] bg-[#26658c] px-3 py-1.5 text-[12px] font-semibold text-white opacity-60"
-                      : "inline-flex cursor-not-allowed items-center rounded-[6px] border border-[#26658c] bg-white px-3 py-1.5 text-[12px] font-semibold text-[#26658c] opacity-60"
+                      ? "inline-flex items-center rounded-[6px] bg-[#26658c] px-3 py-1.5 text-[12px] font-semibold text-white transition-colors hover:bg-[#023859]"
+                      : "inline-flex items-center rounded-[6px] border border-[#26658c] bg-white px-3 py-1.5 text-[12px] font-semibold text-[#26658c] transition-colors hover:bg-[#f3f9fb]"
                   }
                 >
                   Tinjau
-                </button>
+                </Link>
               </td>
             </tr>
           ))}

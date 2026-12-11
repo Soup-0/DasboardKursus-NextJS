@@ -99,14 +99,12 @@ export default async function AdminPage() {
                   <StatusBadge tone={status.tone}>{status.label}</StatusBadge>
                 </td>
                 <td className="px-4 py-3">
-                  <button
-                    type="button"
-                    disabled
-                    title="Pengajuan sertifikat akan tersedia pada fase F8"
-                    className="inline-flex cursor-not-allowed items-center rounded-[6px] border border-[#26658c] bg-white px-3 py-1.5 text-[12px] font-semibold text-[#26658c] opacity-60"
+                  <Link
+                    href="/admin/sertifikat"
+                    className="inline-flex items-center rounded-[6px] border border-[#26658c] bg-white px-3 py-1.5 text-[12px] font-semibold text-[#26658c] transition-colors hover:bg-[#f3f9fb]"
                   >
                     Lihat
-                  </button>
+                  </Link>
                 </td>
               </tr>
             );

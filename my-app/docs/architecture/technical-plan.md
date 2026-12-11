@@ -1,6 +1,6 @@
 # Rencana Teknis
 
-Status: **F1 s.d. F7 selesai (teruji E2E & terverifikasi visual); siap masuk F8 (Sertifikat).**
+Status: **F1 s.d. F8 selesai (teruji E2E & terverifikasi visual); siap masuk F9 (Laporan PDF+CSV & Grafik Dashboard).**
 Keputusan yang berlaku: **D-01 s.d. D-25** (lihat `docs/decisions/open-questions.md`).
 
 ## 1. Stack yang Sudah Ada
@@ -177,8 +177,8 @@ Catatan token reset sandi (F2b / D-19): penyimpanan token reset (hash token + ka
 | **F5** | Kartu peserta (CR80, D-14, D-22) | UC-14, UC-15 | **Selesai (E2E + PDF CR80 + visual)** |
 | **F6** | Nilai & kelulusan | UC-03–UC-05, UC-17 | **Selesai (E2E + visual Figma)** |
 | **F7** | Pertemuan & materi (D-13, akses via detail kelas D-20) | UC-06, UC-18, UC-19 | **Selesai (E2E + visual Figma)** |
-| **F8** | Sertifikat (tanpa QR, D-15, D-23) | UC-16, UC-29–UC-31 | **Berikutnya** (siap dimulai) |
-| **F9** | Laporan (PDF + CSV, D-16) & penyempurnaan grafik dashboard | UC-32–UC-37, dashboard | Setelah F4–F8 + konfirmasi detail Q-13 |
+| **F8** | Sertifikat (tanpa QR, D-15, D-23) | UC-16, UC-29–UC-31 | **Selesai (E2E + PDF A4 + visual Figma)** |
+| **F9** | Laporan (PDF + CSV, D-16, D-24) & penyempurnaan grafik dashboard | UC-32–UC-37, dashboard | **Berikutnya** (siap dimulai) |
 | **F10** | Integrasi, migrasi formal, test suite otomatis, verifikasi visual penuh | Semua | Setelah F1–F9 |
 
 Setiap fase mengikuti alur wajib: requirement → diagram → Figma → implementasi → validasi → permission → test → verifikasi visual → update traceability.

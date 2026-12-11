@@ -46,7 +46,7 @@ export const NAV_ITEMS: Record<Peran, NavItem[]> = {
       href: "/admin/pembayaran/tunai",
       ready: true,
     },
-    { label: "Sertifikat", href: "/admin/sertifikat", ready: false },
+    { label: "Sertifikat", href: "/admin/sertifikat", ready: true },
   ],
   PESERTA: [
     { label: "Dashboard", href: "/peserta", ready: true, section: "PESERTA" },
@@ -55,7 +55,7 @@ export const NAV_ITEMS: Record<Peran, NavItem[]> = {
     { label: "Pembayaran", href: "/peserta/pembayaran", ready: true },
     { label: "Kartu Peserta", href: "/peserta/kartu", ready: true },
     { label: "Nilai & Kelulusan", href: "/peserta/nilai", ready: true },
-    { label: "Sertifikat", href: "/peserta/sertifikat", ready: false },
+    { label: "Sertifikat", href: "/peserta/sertifikat", ready: true },
   ],
   INSTRUKTUR: [
     {
@@ -71,7 +71,7 @@ export const NAV_ITEMS: Record<Peran, NavItem[]> = {
     {
       label: "Persetujuan Sertifikat",
       href: "/pimpinan/sertifikat",
-      ready: false,
+      ready: true,
     },
     {
       label: "Laporan Peserta",
@@ -111,12 +111,15 @@ const ROUTE_TITLE_OVERRIDES: Record<string, string> = {
   "/admin/pendaftaran": "Pendaftaran Masuk",
   "/admin/pembayaran/transfer": "Verifikasi Transfer",
   "/admin/pembayaran/tunai": "Catat Pembayaran Tunai",
+  "/admin/sertifikat": "Pengajuan Sertifikat",
   "/peserta/kelas": "Kelas Tersedia",
   "/peserta/pendaftaran": "Pendaftaran Saya",
   "/peserta/pembayaran": "Pembayaran",
   "/peserta/kartu": "Kartu Peserta",
   "/peserta/nilai": "Nilai & Kelulusan",
+  "/peserta/sertifikat": "Sertifikat",
   "/instruktur/kelas": "Kelas Saya",
+  "/pimpinan/sertifikat": "Persetujuan Sertifikat",
 };
 
 export function getPageTitle(peran: Peran, pathname: string): string {
