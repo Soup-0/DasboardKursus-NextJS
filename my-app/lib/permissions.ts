@@ -34,8 +34,8 @@ export const NAV_ITEMS: Record<Peran, NavItem[]> = {
     { label: "Program Kursus", href: "/admin/program", ready: true },
     { label: "Instruktur", href: "/admin/instruktur", ready: true },
     { label: "Kelas & Jadwal", href: "/admin/kelas", ready: true },
-    { label: "Peserta", href: "/admin/peserta", ready: false },
-    { label: "Pendaftaran Masuk", href: "/admin/pendaftaran", ready: false },
+    { label: "Peserta", href: "/admin/peserta", ready: true },
+    { label: "Pendaftaran Masuk", href: "/admin/pendaftaran", ready: true },
     {
       label: "Verifikasi Transfer",
       href: "/admin/pembayaran/transfer",
@@ -50,8 +50,8 @@ export const NAV_ITEMS: Record<Peran, NavItem[]> = {
   ],
   PESERTA: [
     { label: "Dashboard", href: "/peserta", ready: true, section: "PESERTA" },
-    { label: "Kelas Tersedia", href: "/peserta/kelas", ready: false },
-    { label: "Pendaftaran Saya", href: "/peserta/pendaftaran", ready: false },
+    { label: "Kelas Tersedia", href: "/peserta/kelas", ready: true },
+    { label: "Pendaftaran Saya", href: "/peserta/pendaftaran", ready: true },
     { label: "Pembayaran", href: "/peserta/pembayaran", ready: false },
     { label: "Kartu Peserta", href: "/peserta/kartu", ready: false },
     { label: "Nilai & Kelulusan", href: "/peserta/nilai", ready: false },
@@ -107,6 +107,10 @@ const ROUTE_TITLE_OVERRIDES: Record<string, string> = {
   "/admin/program": "Data Program Kursus",
   "/admin/instruktur": "Data Instruktur dan Akun",
   "/admin/kelas": "Data Kelas dan Jadwal",
+  "/admin/peserta": "Data Peserta",
+  "/admin/pendaftaran": "Pendaftaran Masuk",
+  "/peserta/kelas": "Kelas Tersedia",
+  "/peserta/pendaftaran": "Pendaftaran Saya",
   "/instruktur/kelas": "Kelas Saya",
 };
 

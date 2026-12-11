@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import { DataTable } from "@/components/ui/data-table";
 import { StatCard } from "@/components/ui/stat-card";
@@ -51,10 +52,18 @@ export default async function PesertaPage() {
             </div>
           </>
         ) : (
-          <p className="text-[13px] text-[#4a6478]">
-            Belum ada pendaftaran kelas yang perlu ditindaklanjuti. Fitur
-            pemilihan kelas dan pembayaran akan aktif pada fase berikutnya.
-          </p>
+          <div className="space-y-3">
+            <p className="text-[13px] text-[#4a6478]">
+              Anda belum mendaftar kelas apa pun. Pilih kelas yang tersedia
+              untuk mulai belajar.
+            </p>
+            <Link
+              href="/peserta/kelas"
+              className="inline-flex items-center rounded-[6px] bg-[#26658c] px-3 py-1.5 text-[12px] font-semibold text-white transition-colors hover:bg-[#023859]"
+            >
+              Lihat Kelas Tersedia
+            </Link>
+          </div>
         )}
       </Card>
 
